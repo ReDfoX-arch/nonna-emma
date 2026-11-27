@@ -45,7 +45,7 @@
               ]
             }
           ],
-          "prezzo": "15-25"
+          "prezzo": ""
         },
         {
           "id": "peluche",
@@ -69,7 +69,7 @@
               ]
             }
           ],
-          "prezzo": "30-35"
+          "prezzo": ""
         }
       ],
       "tag_generali": [
@@ -159,7 +159,7 @@
               ]
             }
           ],
-          "prezzo": "20-30"
+          "prezzo": ""
         },
         {
           "id": "vari",
@@ -231,7 +231,7 @@
               ]
             }
           ],
-          "prezzo": "10-20"
+          "prezzo": ""
         }
       ],
       "tag_generali": [
@@ -260,7 +260,7 @@
               ]
             }
           ],
-          "prezzo": "35"
+          "prezzo": ""
         },
         {
           "id": "giostra",
@@ -276,7 +276,7 @@
               ]
             }
           ],
-          "prezzo": "45"
+          "prezzo": ""
         },
         {
           "id": "portaocchiali",
@@ -292,7 +292,7 @@
               ]
             }
           ],
-          "prezzo": "8-15"
+          "prezzo": ""
         },
         {
           "id": "cuscini",
@@ -315,7 +315,7 @@
               ]
             }
           ],
-          "prezzo": "10"
+          "prezzo": ""
         },
         {
           "id": "portacarte",
@@ -331,7 +331,7 @@
               ]
             }
           ],
-          "prezzo": "10-16"
+          "prezzo": ""
         },
         {
           "id": "accessori-vari-sartoria",
@@ -358,7 +358,7 @@
             }
           ],
           "descrizione": "Vari accessori di sartoria con cuciture a mano o a macchina (dischetti struccanti, sacchetti portaoggetti, ...) ",
-          "prezzo": "10"
+          "prezzo": ""
         },
         {
           "id": "segnalibri-angolo",
@@ -375,7 +375,7 @@
               ]
             }
           ],
-          "prezzo": "4-8"
+          "prezzo": ""
         }
       ]
     },
@@ -414,7 +414,7 @@
               ]
             }
           ],
-          "prezzo": "15-30"
+          "prezzo": ""
         },
         {
           "id": "segnalibri-punto",
@@ -443,7 +443,7 @@
               ]
             }
           ],
-          "prezzo": "20-30"
+          "prezzo": ""
         }
       ],
       "tag_generali": [
