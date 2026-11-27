@@ -96,20 +96,21 @@ collections:
                 name: tag_generali
                 widget: list
                 required: false
-                label_singular: Aggiungi tag generale
+                collapsed: false
+                label_singular: Aggiungi tag
                 field:
-                  label: Tag generale
+                  label: Parola / Tag
                   name: tag
                   widget: string
                   required: true
-                hint: "Questi tag vengono applicati automaticamente a tutti i progetti e alle relative foto della categoria."
+                hint: "Applicati automaticamente a tutti i progetti e alle foto di questa categoria."
               - label: Progetti
                 name: elementi
                 widget: list
                 summary: "{{fields.nome}}"
                 collapsed: true
                 min: 1
-                label_singular: Aggiungi progetto
+                label_singular: Aggiungi nuovo progetto
                 fields:
                   - label: Identificativo (URL)
                     name: id
@@ -122,17 +123,12 @@ collections:
                   - label: Descrizione
                     name: descrizione
                     widget: text
-                  - label: Fascia di prezzo
-                    name: prezzo
-                    widget: string
-                    required: false
-                    hint: "Es. 15-25 oppure 20 (senza o con simbolo €). Lascia vuoto se non applicabile."
                   - label: Foto del progetto
                     name: immagini
                     widget: list
                     min: 1
                     summary: "{{fields.percorso}}"
-                    collapsed: true
+                    collapsed: false
                     label_singular: Aggiungi foto
                     fields:
                       - label: Foto
@@ -142,19 +138,20 @@ collections:
                         name: tag
                         widget: list
                         required: false
-                        label_singular: Aggiungi parola chiave
+                        collapsed: false
+                        label_singular: Aggiungi tag foto
                         field:
-                          label: Parola chiave
+                          label: Tag foto
                           name: parola
                           widget: string
                           required: true
-                        hint: "Riutilizza i suggerimenti per mantenere le parole coerenti; il sito uniforma le maiuscole."
-                    hint: Aggiungi una foto per volta; usa l'ordine desiderato nella galleria.
-                  - label: Pagina speciale
+                        hint: "Suggerimento per i filtri di ricerca sul sito."
+                    hint: "Carica le foto del progetto nell'ordine di visualizzazione desiderato."
+                  - label: Pagina speciale (Opzionale)
                     name: pagina
                     widget: string
                     required: false
-                    hint: "Lascia vuoto per la galleria standard. Usa prodotto.html solo per le calzine."
+                    hint: "Lascia vuoto per la galleria standard. Inserisci prodotto.html solo se necessario."
                     pattern: ['^prodotto\.html$', 'Lascia vuoto oppure inserisci prodotto.html.']
           - label: "Suggerimenti per i tag (in fondo)"
             name: suggerimenti_tag

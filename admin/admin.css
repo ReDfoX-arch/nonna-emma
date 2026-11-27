@@ -1,8 +1,28 @@
 :root {
     color-scheme: light;
-    font-family: "Quicksand", Arial, sans-serif;
-    color: #5A4A42;
-    background: #FAF6F0;
+    font-family: "Quicksand", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: #2D2522;
+    background: #FAF7F2;
+
+    /* Palette Woolly World - Ottimizzata per Alto Contrasto e Leggibilità */
+    --we-bg-main: #FAF7F2;
+    --we-bg-surface: #FFFFFF;
+    --we-bg-subtle: #F4EFEB;
+    --we-bg-hover: #ECE3DA;
+    --we-text-primary: #231C19;
+    --we-text-secondary: #574B45;
+    --we-text-muted: #73645D;
+    --we-accent: #A34E36;
+    --we-accent-hover: #8B3E28;
+    --we-accent-light: #FBEFEA;
+    --we-border: #D4C3B7;
+    --we-border-focus: #A34E36;
+    --we-sage-subtle: #E8EFE8;
+    --we-shadow-sm: 0 1px 3px rgba(35, 28, 25, 0.05);
+    --we-shadow-md: 0 4px 12px rgba(35, 28, 25, 0.07);
+    --we-shadow-lg: 0 8px 24px rgba(35, 28, 25, 0.1);
+    --we-radius: 10px;
+    --we-radius-card: 14px;
 }
 
 html,
@@ -13,37 +33,43 @@ body,
 
 body {
     margin: 0;
-    background: #FAF6F0;
-    color: #5A4A42;
-    font-family: "Quicksand", Arial, sans-serif;
+    background: var(--we-bg-main);
+    color: var(--we-text-primary);
+    font-family: "Quicksand", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
 }
+
+/* ==========================================================================
+   1. PAGINA DI ACCESSO / LOGIN
+   ========================================================================== */
 
 #nc-root [class*="AuthenticationPage"] {
     box-sizing: border-box;
     min-height: 100vh;
-    gap: 22px;
-    padding: 40px 24px;
+    gap: 24px;
+    padding: 48px 24px;
     background:
-        radial-gradient(ellipse at 12% 18%, rgba(194, 211, 194, 0.42), transparent 34%),
-        radial-gradient(ellipse at 88% 84%, rgba(252, 235, 227, 0.8), transparent 38%),
-        #FAF6F0;
-    color: #5A4A42;
+        radial-gradient(ellipse at 15% 15%, rgba(194, 211, 194, 0.35), transparent 45%),
+        radial-gradient(ellipse at 85% 85%, rgba(250, 225, 215, 0.55), transparent 45%),
+        var(--we-bg-main);
+    color: var(--we-text-primary);
 }
 
 #nc-root [class*="AuthenticationPage"]::before {
     content: "AREA RISERVATA";
-    color: #8A6A5D;
-    font-size: 0.75rem;
+    color: var(--we-accent);
+    font-size: 0.8rem;
     font-weight: 700;
-    letter-spacing: 0.2em;
+    letter-spacing: 0.18em;
 }
 
 #nc-root [class*="AuthenticationPage"]::after {
-    content: "Accesso consentito solo all’account GitHub autorizzato.";
-    max-width: 320px;
-    color: #79685F;
-    font-size: 0.85rem;
-    line-height: 1.6;
+    content: "Pannello editoriale e gestione catalogo Nonna Emma.";
+    max-width: 340px;
+    color: var(--we-text-secondary);
+    font-size: 0.88rem;
+    font-weight: 500;
+    line-height: 1.5;
     text-align: center;
 }
 
@@ -51,12 +77,12 @@ body {
     box-sizing: border-box;
     position: relative;
     display: block;
-    width: min(340px, 88vw);
-    height: 118px;
-    border: 1px solid rgba(179, 139, 125, 0.3);
-    border-radius: 20px;
-    background: rgba(255, 255, 255, 0.9);
-    box-shadow: 0 16px 40px rgba(90, 74, 66, 0.1);
+    width: min(340px, 90vw);
+    height: 114px;
+    border: 1px solid var(--we-border);
+    border-radius: var(--we-radius-card);
+    background: #FFFFFF;
+    box-shadow: var(--we-shadow-md);
 }
 
 #nc-root [class*="AuthenticationPage"] [class*="CustomIconWrapper"]::after {
@@ -64,11 +90,11 @@ body {
     position: absolute;
     top: 50%;
     right: 20px;
-    left: 124px;
+    left: 110px;
     transform: translateY(-50%);
-    color: #A9634D;
+    color: var(--we-accent);
     font-family: "Satisfy", cursive;
-    font-size: 2rem;
+    font-size: 2.1rem;
     text-align: center;
     white-space: nowrap;
 }
@@ -76,10 +102,10 @@ body {
 #nc-root [class*="AuthenticationPage"] [class*="CustomIconWrapper"] img {
     position: absolute;
     top: 50%;
-    left: 28px;
+    left: 24px;
     display: block;
-    width: 88px !important;
-    height: 88px !important;
+    width: 74px !important;
+    height: 74px !important;
     transform: translateY(-50%);
     object-fit: contain;
 }
@@ -89,49 +115,35 @@ body {
 }
 
 #nc-root [class*="AuthenticationPage"] button {
-    min-height: 50px;
-    padding: 0 26px;
+    min-height: 48px;
+    padding: 0 28px;
     border: 0 !important;
-    border-radius: 999px !important;
-    background: #A9634D !important;
-    box-shadow: 0 5px 0 #794332, 0 9px 18px rgba(90, 55, 40, 0.22), inset 0 1px 2px rgba(255, 255, 255, 0.24);
-    color: #fff !important;
-    font-family: "Quicksand", Arial, sans-serif;
+    border-radius: var(--we-radius) !important;
+    background: var(--we-accent) !important;
+    box-shadow: var(--we-shadow-sm);
+    color: #FFFFFF !important;
+    font-family: inherit;
     font-size: 0.95rem;
     font-weight: 700;
-    transition: background-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+    cursor: pointer;
+    transition: all 160ms ease;
 }
 
 #nc-root [class*="AuthenticationPage"] button:hover {
-    background: #BF7A5F !important;
-    transform: translateY(-2px) rotate(-0.7deg);
-    box-shadow: 0 7px 0 #794332, 0 12px 20px rgba(90, 55, 40, 0.24), inset 0 1px 2px rgba(255, 255, 255, 0.24);
+    background: var(--we-accent-hover) !important;
+    transform: translateY(-1px);
+    box-shadow: var(--we-shadow-md);
 }
 
-#nc-root [class*="AuthenticationPage"] button:active {
-    transform: translateY(3px);
-    box-shadow: 0 2px 0 #794332, 0 4px 10px rgba(90, 55, 40, 0.2);
-}
-
-#nc-root [class*="AuthenticationPage"] button:focus-visible,
-#nc-root [class*="AuthenticationPage"] a:focus-visible {
-    outline: 3px solid #D48C70;
-    outline-offset: 4px;
-}
-
-#nc-root [class*="AuthenticationPage"] a {
-    color: #8A5E4E;
-    font-family: "Quicksand", Arial, sans-serif;
-    font-weight: 600;
-    text-decoration-color: rgba(138, 94, 78, 0.45);
-    text-underline-offset: 4px;
-}
+/* ==========================================================================
+   2. APP HEADER E STRUTTURA GENERALE
+   ========================================================================== */
 
 #nc-root [class*="AppHeader"] {
     min-height: 56px;
-    border-bottom: 1px solid rgba(179, 139, 125, 0.24);
-    background: #FFFCF8 !important;
-    box-shadow: 0 3px 14px rgba(90, 74, 66, 0.06);
+    border-bottom: 1px solid var(--we-border);
+    background: #FFFFFF !important;
+    box-shadow: 0 2px 8px rgba(35, 28, 25, 0.04);
 }
 
 #nc-root [class*="AppHeader"] [class*="CustomIconWrapper"] {
@@ -139,7 +151,7 @@ body {
     width: auto;
     height: 44px;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
     padding: 2px 10px;
     border: 0;
     background: transparent;
@@ -147,118 +159,196 @@ body {
 }
 
 #nc-root [class*="AppHeader"] [class*="CustomIconWrapper"] img {
-    width: 38px;
-    height: 38px;
+    width: 34px;
+    height: 34px;
     object-fit: contain;
 }
 
 #nc-root [class*="AppHeader"] [class*="CustomIconWrapper"]::after {
     content: "Nonna Emma";
-    color: #A9634D;
+    color: var(--we-accent);
     font-family: "Satisfy", cursive;
-    font-size: 1.55rem;
+    font-size: 1.5rem;
     white-space: nowrap;
 }
 
 #nc-root [class*="Sidebar"] {
-    background: #F7F1E9;
-    border-right: 1px solid rgba(179, 139, 125, 0.2);
+    background: #F7F3EE !important;
+    border-right: 1px solid var(--we-border) !important;
 }
 
 #nc-root [class*="Sidebar"] a {
     font-weight: 600;
-    border-radius: 8px;
-    margin: 4px 8px;
+    color: var(--we-text-secondary);
+    border-radius: var(--we-radius);
+    margin: 4px 10px;
     padding: 10px 14px;
-    transition: all 140ms ease;
+    transition: background 140ms ease, color 140ms ease;
 }
 
 #nc-root [class*="Sidebar"] a:hover {
-    background: rgba(212, 140, 112, 0.14);
-    color: #A9634D;
+    background: var(--we-bg-hover);
+    color: var(--we-accent);
 }
 
-#nc-root select {
-    appearance: none !important;
-    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23A9634D' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e") !important;
-    background-repeat: no-repeat !important;
-    background-position: right 14px center !important;
-    background-size: 16px !important;
-    padding-right: 40px !important;
-    cursor: pointer;
-}
-
-#nc-root select:hover {
-    border-color: #A9634D !important;
-}
+/* ==========================================================================
+   3. AREA EDITORIALE (CONTROLPANE, CAMPI, CARDS)
+   ========================================================================== */
 
 #nc-root [class*="ControlPane"] {
-    max-width: 980px !important;
+    max-width: 960px !important;
     margin: 0 auto !important;
-    padding: 24px 32px !important;
+    padding: 28px 36px !important;
 }
 
+/* Etichette e Titoli dei Campi */
+#nc-root [class*="ControlPane"] label,
 #nc-root [class*="FieldLabel"] {
-    font-weight: 700;
-    color: #5A4A42;
-    font-size: 0.95rem;
-    margin-bottom: 6px;
+    font-weight: 700 !important;
+    color: var(--we-text-primary) !important;
+    font-size: 0.95rem !important;
+    letter-spacing: 0.01em;
+    margin-bottom: 6px !important;
+    display: inline-block;
 }
 
 #nc-root [class*="FieldHint"] {
-    color: #8C786E !important;
+    color: var(--we-text-muted) !important;
     font-size: 0.82rem !important;
-    line-height: 1.4 !important;
+    line-height: 1.45 !important;
     margin-top: 5px !important;
+    font-weight: 500;
 }
 
+/* Riquadri Card / Sezioni */
 #nc-root [class*="Card"] {
-    border-radius: 16px !important;
-    border: 1px solid rgba(179, 139, 125, 0.22) !important;
-    box-shadow: 0 4px 16px rgba(90, 74, 66, 0.05) !important;
-    background: #FFFFFF !important;
-    padding: 16px !important;
-    margin-bottom: 16px !important;
+    border-radius: var(--we-radius-card) !important;
+    border: 1px solid var(--we-border) !important;
+    box-shadow: var(--we-shadow-sm) !important;
+    background: var(--we-bg-surface) !important;
+    padding: 20px 22px !important;
+    margin-bottom: 20px !important;
 }
 
-#nc-root button[class*="Button"] {
-    font-family: "Quicksand", Arial, sans-serif !important;
-    font-weight: 600 !important;
-    border-radius: 10px !important;
-    transition: all 160ms ease !important;
-}
-
-#nc-root button[class*="Button"]:hover {
-    transform: translateY(-1px);
-}
-
+/* Input, Textarea e Controlli */
 #nc-root input:not([type="checkbox"]):not([type="radio"]),
 #nc-root textarea,
 #nc-root select {
-    border: 1px solid #D8C3B6 !important;
-    border-radius: 10px !important;
+    border: 1.5px solid var(--we-border) !important;
+    border-radius: var(--we-radius) !important;
     padding: 10px 14px !important;
     font-size: 0.95rem !important;
-    background: #FFFEFB !important;
-    font-family: "Quicksand", Arial, sans-serif;
+    background: #FFFFFF !important;
+    color: var(--we-text-primary) !important;
+    font-family: inherit;
+    box-sizing: border-box;
     transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+#nc-root input:hover,
+#nc-root textarea:hover,
+#nc-root select:hover {
+    border-color: #B09E93 !important;
 }
 
 #nc-root input:focus,
 #nc-root textarea:focus,
 #nc-root select:focus {
-    border-color: #A9634D !important;
-    box-shadow: 0 0 0 3px rgba(212, 140, 112, 0.2) !important;
+    border-color: var(--we-border-focus) !important;
+    outline: none !important;
+    box-shadow: 0 0 0 3px rgba(163, 78, 54, 0.16) !important;
 }
 
-#nc-root [class*="ListItem"] {
-    border: 1px solid rgba(179, 139, 125, 0.25) !important;
-    border-radius: 14px !important;
-    background: #FFFDF9 !important;
-    box-shadow: 0 2px 8px rgba(90, 74, 66, 0.04) !important;
-    margin-bottom: 12px !important;
-    padding: 12px 14px !important;
+/* ==========================================================================
+   4. LISTE, ACCORDION E CONTENITORI COMPRIMIBILI
+   ========================================================================== */
+
+/* Contenitore lista generale */
+#nc-root [class*="ListControl"] {
+    margin-top: 10px;
 }
+
+/* Intestazione del widget List / Sezione collassabile */
+#nc-root [class*="TopBar"],
+#nc-root [class*="ListHeader"],
+#nc-root [class*="StyledListItemTopBar"] {
+    background-color: var(--we-bg-subtle) !important;
+    border: 1px solid var(--we-border) !important;
+    border-radius: var(--we-radius) !important;
+    padding: 10px 14px !important;
+    font-weight: 600 !important;
+    color: var(--we-text-primary) !important;
+    display: flex !important;
+    align-items: center !important;
+    transition: background-color 140ms ease;
+}
+
+#nc-root [class*="TopBar"]:hover,
+#nc-root [class*="StyledListItemTopBar"]:hover {
+    background-color: var(--we-bg-hover) !important;
+}
+
+/* Elemento singolo dentro la lista */
+#nc-root [class*="ListItem"],
+#nc-root [class*="StyledListItem"] {
+    border: 1px solid var(--we-border) !important;
+    border-radius: var(--we-radius-card) !important;
+    background: var(--we-bg-surface) !important;
+    box-shadow: var(--we-shadow-sm) !important;
+    margin-bottom: 14px !important;
+    padding: 16px !important;
+    transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+#nc-root [class*="ListItem"]:hover,
+#nc-root [class*="StyledListItem"]:hover {
+    border-color: #BFAEA3 !important;
+    box-shadow: var(--we-shadow-md) !important;
+}
+
+/* Sezioni annidate (es. tag o immagini): sfondo e contrasto bilanciato */
+#nc-root [class*="ListItem"] [class*="ListItem"],
+#nc-root [class*="StyledListItem"] [class*="StyledListItem"] {
+    background: #FAF8F5 !important;
+    border: 1px dashed var(--we-border) !important;
+    box-shadow: none !important;
+    padding: 12px 14px !important;
+    margin-top: 8px !important;
+    margin-bottom: 8px !important;
+}
+
+/* Pulsanti "Aggiungi" e azioni primarie/secondarie */
+#nc-root button[class*="Button"] {
+    font-family: inherit !important;
+    font-weight: 600 !important;
+    border-radius: var(--we-radius) !important;
+    font-size: 0.9rem !important;
+    transition: all 160ms ease !important;
+    cursor: pointer;
+}
+
+/* Pulsanti standard e Add */
+#nc-root [class*="ListControl"] > button,
+#nc-root [class*="AddButton"] {
+    background: var(--we-accent-light) !important;
+    color: var(--we-accent) !important;
+    border: 1.5px dashed var(--we-accent) !important;
+    padding: 8px 16px !important;
+    font-weight: 700 !important;
+    margin-top: 8px !important;
+}
+
+#nc-root [class*="ListControl"] > button:hover,
+#nc-root [class*="AddButton"]:hover {
+    background: var(--we-accent) !important;
+    color: #FFFFFF !important;
+    border-style: solid !important;
+    transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   5. ANTEPRIMA MEDIA E IMMAGINI
+   ========================================================================== */
 
 #nc-root [class*="MediaLibrary"] img,
 #nc-root [class*="ImagePreview"] img,
@@ -271,10 +361,23 @@ body {
     width: auto !important;
     height: auto !important;
     max-width: 100% !important;
-    max-height: 240px !important;
-    background: #FFFCF8;
+    max-height: 220px !important;
+    background: var(--we-bg-subtle);
+    border: 1px solid var(--we-border);
+    border-radius: var(--we-radius);
+    padding: 4px;
     object-fit: contain;
     object-position: center;
+}
+
+/* ==========================================================================
+   6. RESPONSIVE / DISPOSITIVI MOBILI
+   ========================================================================== */
+
+@media (max-width: 768px) {
+    #nc-root [class*="ControlPane"] {
+        padding: 16px 14px !important;
+    }
 }
 
 @media (max-width: 480px) {
@@ -289,13 +392,13 @@ body {
 
     #nc-root [class*="AuthenticationPage"] [class*="CustomIconWrapper"] img {
         left: 16px;
-        width: 70px !important;
-        height: 70px !important;
+        width: 60px !important;
+        height: 60px !important;
     }
 
     #nc-root [class*="AuthenticationPage"] [class*="CustomIconWrapper"]::after {
         right: 10px;
-        left: 92px;
+        left: 84px;
         font-size: 1.65rem;
     }
 
@@ -306,6 +409,6 @@ body {
     #nc-root img[src^="blob:"],
     #nc-root img[src^="data:image/"],
     #nc-root img[src*="images/uploads/"] {
-        max-height: 180px !important;
+        max-height: 160px !important;
     }
 }
