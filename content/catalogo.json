@@ -45,7 +45,7 @@
               ]
             }
           ],
-          "prezzo": "15-20"
+          "prezzo": ""
         },
         {
           "id": "peluche",
@@ -68,7 +68,8 @@
                 "Animali"
               ]
             }
-          ]
+          ],
+          "prezzo": ""
         }
       ],
       "tag_generali": [
@@ -157,7 +158,8 @@
                 "Tote-bag"
               ]
             }
-          ]
+          ],
+          "prezzo": ""
         },
         {
           "id": "vari",
@@ -228,7 +230,8 @@
                 "Frutta"
               ]
             }
-          ]
+          ],
+          "prezzo": ""
         }
       ],
       "tag_generali": [
@@ -257,7 +260,7 @@
               ]
             }
           ],
-          "prezzo": "35"
+          "prezzo": ""
         },
         {
           "id": "giostra",
@@ -272,7 +275,8 @@
                 "Sartoria"
               ]
             }
-          ]
+          ],
+          "prezzo": ""
         },
         {
           "id": "portaocchiali",
@@ -287,7 +291,8 @@
                 "Sartoria"
               ]
             }
-          ]
+          ],
+          "prezzo": ""
         },
         {
           "id": "cuscini",
@@ -309,7 +314,8 @@
                 "Cuscini"
               ]
             }
-          ]
+          ],
+          "prezzo": ""
         },
         {
           "id": "portacarte",
@@ -324,7 +330,8 @@
                 "Cucito a mano"
               ]
             }
-          ]
+          ],
+          "prezzo": ""
         },
         {
           "id": "accessori-vari-sartoria",
@@ -350,7 +357,8 @@
               ]
             }
           ],
-          "descrizione": "Vari accessori di sartoria con cuciture a mano o a macchina (dischetti struccanti, sacchetti portaoggetti, ...) "
+          "descrizione": "Vari accessori di sartoria con cuciture a mano o a macchina (dischetti struccanti, sacchetti portaoggetti, ...) ",
+          "prezzo": ""
         },
         {
           "id": "segnalibri-angolo",
@@ -366,7 +374,8 @@
                 "Segnalibro"
               ]
             }
-          ]
+          ],
+          "prezzo": ""
         }
       ]
     },
@@ -404,7 +413,8 @@
                 "Fiori"
               ]
             }
-          ]
+          ],
+          "prezzo": ""
         },
         {
           "id": "segnalibri-punto",
@@ -432,7 +442,8 @@
                 "Fiori"
               ]
             }
-          ]
+          ],
+          "prezzo": ""
         }
       ],
       "tag_generali": [
@@ -467,7 +478,8 @@
               ],
               "percorso": "images/uploads/placeholder.png"
             }
-          ]
+          ],
+          "prezzo": "A partire da 6"
         }
       ],
       "tag_generali": [
@@ -490,7 +502,8 @@
             {
               "percorso": "images/uploads/gioielli-gioielli_tot.jpeg"
             }
-          ]
+          ],
+          "prezzo": "2-5"
         }
       ],
       "tag_generali": [
