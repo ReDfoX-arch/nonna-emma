@@ -4,25 +4,36 @@
     color: #2D2522;
     background: #FAF7F2;
 
-    /* Palette Woolly World - Ottimizzata per Alto Contrasto e Leggibilità */
-    --we-bg-main: #FAF7F2;
+    /* Palette Professionale Woolly World */
+    --we-bg-main: #F7F4EF;
     --we-bg-surface: #FFFFFF;
-    --we-bg-subtle: #F4EFEB;
-    --we-bg-hover: #ECE3DA;
-    --we-text-primary: #231C19;
-    --we-text-secondary: #574B45;
-    --we-text-muted: #73645D;
+    --we-text-primary: #1F1916;
+    --we-text-secondary: #4A3E38;
+    --we-text-muted: #6B5D55;
     --we-accent: #A34E36;
-    --we-accent-hover: #8B3E28;
+    --we-accent-hover: #863B25;
     --we-accent-light: #FBEFEA;
-    --we-border: #D4C3B7;
-    --we-border-focus: #A34E36;
-    --we-sage-subtle: #E8EFE8;
-    --we-shadow-sm: 0 1px 3px rgba(35, 28, 25, 0.05);
-    --we-shadow-md: 0 4px 12px rgba(35, 28, 25, 0.07);
-    --we-shadow-lg: 0 8px 24px rgba(35, 28, 25, 0.1);
-    --we-radius: 10px;
-    --we-radius-card: 14px;
+    --we-border: #D1C0B4;
+    --we-danger: #C0392B;
+    --we-danger-hover: #962D22;
+    --we-danger-light: #FDEDEC;
+
+    /* Differenziazione Cromatica Blocchi */
+    --we-cat-bg: #FFFFFF;
+    --we-cat-border: #C89D8F;
+    --we-cat-bar: #EFE4DC;
+    --we-cat-title: #7C3622;
+
+    --we-proj-bg: #FCFBF9;
+    --we-proj-border: #C5D6C5;
+    --we-proj-bar: #E4ECE4;
+    --we-proj-title: #2B4C2B;
+
+    --we-photo-bg: #F8F7F5;
+    --we-photo-border: #D8D2CB;
+
+    --we-radius: 8px;
+    --we-radius-card: 12px;
 }
 
 html,
@@ -40,108 +51,28 @@ body {
 }
 
 /* ==========================================================================
-   1. PAGINA DI ACCESSO / LOGIN
+   1. OTTIMIZZAZIONE DELLO SPAZIO / NIENTE BANDE VUOTE AI LATI
    ========================================================================== */
 
-#nc-root [class*="AuthenticationPage"] {
-    box-sizing: border-box;
-    min-height: 100vh;
-    gap: 24px;
-    padding: 48px 24px;
-    background:
-        radial-gradient(ellipse at 15% 15%, rgba(194, 211, 194, 0.35), transparent 45%),
-        radial-gradient(ellipse at 85% 85%, rgba(250, 225, 215, 0.55), transparent 45%),
-        var(--we-bg-main);
-    color: var(--we-text-primary);
+#nc-root [class*="ControlPane"] {
+    max-width: 1400px !important;
+    width: 95% !important;
+    margin: 0 auto !important;
+    padding: 20px 24px !important;
+    box-sizing: border-box !important;
 }
 
-#nc-root [class*="AuthenticationPage"]::before {
-    content: "AREA RISERVATA";
-    color: var(--we-accent);
-    font-size: 0.8rem;
-    font-weight: 700;
-    letter-spacing: 0.18em;
-}
-
-#nc-root [class*="AuthenticationPage"]::after {
-    content: "Pannello editoriale e gestione catalogo Nonna Emma.";
-    max-width: 340px;
-    color: var(--we-text-secondary);
-    font-size: 0.88rem;
-    font-weight: 500;
-    line-height: 1.5;
-    text-align: center;
-}
-
-#nc-root [class*="AuthenticationPage"] [class*="CustomIconWrapper"] {
-    box-sizing: border-box;
-    position: relative;
-    display: block;
-    width: min(340px, 90vw);
-    height: 114px;
-    border: 1px solid var(--we-border);
-    border-radius: var(--we-radius-card);
-    background: #FFFFFF;
-    box-shadow: var(--we-shadow-md);
-}
-
-#nc-root [class*="AuthenticationPage"] [class*="CustomIconWrapper"]::after {
-    content: "Nonna Emma";
-    position: absolute;
-    top: 50%;
-    right: 20px;
-    left: 110px;
-    transform: translateY(-50%);
-    color: var(--we-accent);
-    font-family: "Satisfy", cursive;
-    font-size: 2.1rem;
-    text-align: center;
-    white-space: nowrap;
-}
-
-#nc-root [class*="AuthenticationPage"] [class*="CustomIconWrapper"] img {
-    position: absolute;
-    top: 50%;
-    left: 24px;
-    display: block;
-    width: 74px !important;
-    height: 74px !important;
-    transform: translateY(-50%);
-    object-fit: contain;
-}
-
-#nc-root [class*="AuthenticationPage"] [class*="NetlifyCreditIcon"] {
-    display: none;
-}
-
-#nc-root [class*="AuthenticationPage"] button {
-    min-height: 48px;
-    padding: 0 28px;
-    border: 0 !important;
-    border-radius: var(--we-radius) !important;
-    background: var(--we-accent) !important;
-    box-shadow: var(--we-shadow-sm);
-    color: #FFFFFF !important;
-    font-family: inherit;
-    font-size: 0.95rem;
-    font-weight: 700;
-    cursor: pointer;
-    transition: all 160ms ease;
-}
-
-#nc-root [class*="AuthenticationPage"] button:hover {
-    background: var(--we-accent-hover) !important;
-    transform: translateY(-1px);
-    box-shadow: var(--we-shadow-md);
+#nc-root [class*="CollectionPage"] {
+    max-width: 100% !important;
 }
 
 /* ==========================================================================
-   2. APP HEADER E STRUTTURA GENERALE
+   2. HEADER & SIDEBAR
    ========================================================================== */
 
 #nc-root [class*="AppHeader"] {
-    min-height: 56px;
-    border-bottom: 1px solid var(--we-border);
+    min-height: 52px;
+    border-bottom: 1.5px solid var(--we-border);
     background: #FFFFFF !important;
     box-shadow: 0 2px 8px rgba(35, 28, 25, 0.04);
 }
@@ -149,18 +80,18 @@ body {
 #nc-root [class*="AppHeader"] [class*="CustomIconWrapper"] {
     display: flex;
     width: auto;
-    height: 44px;
+    height: 40px;
     align-items: center;
-    gap: 12px;
-    padding: 2px 10px;
+    gap: 10px;
+    padding: 2px 8px;
     border: 0;
     background: transparent;
     box-shadow: none;
 }
 
 #nc-root [class*="AppHeader"] [class*="CustomIconWrapper"] img {
-    width: 34px;
-    height: 34px;
+    width: 32px;
+    height: 32px;
     object-fit: contain;
 }
 
@@ -168,76 +99,60 @@ body {
     content: "Nonna Emma";
     color: var(--we-accent);
     font-family: "Satisfy", cursive;
-    font-size: 1.5rem;
+    font-size: 1.45rem;
     white-space: nowrap;
 }
 
 #nc-root [class*="Sidebar"] {
-    background: #F7F3EE !important;
-    border-right: 1px solid var(--we-border) !important;
+    background: #F4EFEB !important;
+    border-right: 1.5px solid var(--we-border) !important;
 }
 
 #nc-root [class*="Sidebar"] a {
     font-weight: 600;
     color: var(--we-text-secondary);
     border-radius: var(--we-radius);
-    margin: 4px 10px;
-    padding: 10px 14px;
+    margin: 4px 8px;
+    padding: 8px 12px;
+    font-size: 0.92rem;
     transition: background 140ms ease, color 140ms ease;
 }
 
 #nc-root [class*="Sidebar"] a:hover {
-    background: var(--we-bg-hover);
+    background: rgba(163, 78, 54, 0.1);
     color: var(--we-accent);
 }
 
 /* ==========================================================================
-   3. AREA EDITORIALE (CONTROLPANE, CAMPI, CARDS)
+   3. CAMPI E CONTROLLI COMPATTI AD ALTO CONTRASTO
    ========================================================================== */
 
-#nc-root [class*="ControlPane"] {
-    max-width: 960px !important;
-    margin: 0 auto !important;
-    padding: 28px 36px !important;
-}
-
-/* Etichette e Titoli dei Campi */
-#nc-root [class*="ControlPane"] label,
+#nc-root label,
 #nc-root [class*="FieldLabel"] {
     font-weight: 700 !important;
     color: var(--we-text-primary) !important;
-    font-size: 0.95rem !important;
-    letter-spacing: 0.01em;
-    margin-bottom: 6px !important;
+    font-size: 0.88rem !important;
+    margin-bottom: 4px !important;
     display: inline-block;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
 }
 
 #nc-root [class*="FieldHint"] {
     color: var(--we-text-muted) !important;
-    font-size: 0.82rem !important;
-    line-height: 1.45 !important;
-    margin-top: 5px !important;
+    font-size: 0.8rem !important;
+    line-height: 1.35 !important;
+    margin-top: 4px !important;
     font-weight: 500;
 }
 
-/* Riquadri Card / Sezioni */
-#nc-root [class*="Card"] {
-    border-radius: var(--we-radius-card) !important;
-    border: 1px solid var(--we-border) !important;
-    box-shadow: var(--we-shadow-sm) !important;
-    background: var(--we-bg-surface) !important;
-    padding: 20px 22px !important;
-    margin-bottom: 20px !important;
-}
-
-/* Input, Textarea e Controlli */
 #nc-root input:not([type="checkbox"]):not([type="radio"]),
 #nc-root textarea,
 #nc-root select {
     border: 1.5px solid var(--we-border) !important;
     border-radius: var(--we-radius) !important;
-    padding: 10px 14px !important;
-    font-size: 0.95rem !important;
+    padding: 8px 12px !important;
+    font-size: 0.92rem !important;
     background: #FFFFFF !important;
     color: var(--we-text-primary) !important;
     font-family: inherit;
@@ -245,109 +160,207 @@ body {
     transition: border-color 160ms ease, box-shadow 160ms ease;
 }
 
-#nc-root input:hover,
-#nc-root textarea:hover,
-#nc-root select:hover {
-    border-color: #B09E93 !important;
-}
-
 #nc-root input:focus,
 #nc-root textarea:focus,
 #nc-root select:focus {
-    border-color: var(--we-border-focus) !important;
+    border-color: var(--we-accent) !important;
     outline: none !important;
-    box-shadow: 0 0 0 3px rgba(163, 78, 54, 0.16) !important;
+    box-shadow: 0 0 0 3px rgba(163, 78, 54, 0.18) !important;
 }
 
 /* ==========================================================================
-   4. LISTE, ACCORDION E CONTENITORI COMPRIMIBILI
+   4. RISTRUTTURAZIONE A BLOCCHI E DISTINZIONE CROMATICA
    ========================================================================== */
 
-/* Contenitore lista generale */
-#nc-root [class*="ListControl"] {
-    margin-top: 10px;
+/* ELIMINAZIONE DEL DRAG & DROP INUTILE (simboli "=" ingombranti) */
+#nc-root [class*="DragIconContainer"],
+#nc-root span[class*="TopBarButtonSpan"] {
+    display: none !important;
 }
 
-/* Intestazione del widget List / Sezione collassabile */
-#nc-root [class*="TopBar"],
-#nc-root [class*="ListHeader"],
-#nc-root [class*="StyledListItemTopBar"] {
-    background-color: var(--we-bg-subtle) !important;
-    border: 1px solid var(--we-border) !important;
-    border-radius: var(--we-radius) !important;
-    padding: 10px 14px !important;
-    font-weight: 600 !important;
-    color: var(--we-text-primary) !important;
+/* PULSANTI DI APERTURA TENDINA E CANCELLAZIONE SUPER CHIARI ED EVIDENTI */
+#nc-root [class*="TopBarButton"] {
+    width: 32px !important;
+    height: 32px !important;
+    min-width: 32px !important;
+    border-radius: 6px !important;
     display: flex !important;
     align-items: center !important;
-    transition: background-color 140ms ease;
+    justify-content: center !important;
+    cursor: pointer !important;
+    transition: all 140ms ease !important;
+    margin: 0 4px !important;
 }
 
-#nc-root [class*="TopBar"]:hover,
-#nc-root [class*="StyledListItemTopBar"]:hover {
-    background-color: var(--we-bg-hover) !important;
+/* Pulsante Espandi / Chiudi (Freccia chevron ad alto contrasto) */
+#nc-root [class*="TopBar"] > [class*="TopBarButton"]:first-child,
+#nc-root [class*="StyledListItemTopBar"] > [class*="TopBarButton"]:first-child {
+    background: #FFFFFF !important;
+    border: 1.5px solid var(--we-border) !important;
+    color: var(--we-text-primary) !important;
 }
 
-/* Elemento singolo dentro la lista */
-#nc-root [class*="ListItem"],
-#nc-root [class*="StyledListItem"] {
-    border: 1px solid var(--we-border) !important;
+#nc-root [class*="TopBar"] > [class*="TopBarButton"]:first-child:hover,
+#nc-root [class*="StyledListItemTopBar"] > [class*="TopBarButton"]:first-child:hover {
+    background: var(--we-accent) !important;
+    border-color: var(--we-accent) !important;
+    color: #FFFFFF !important;
+}
+
+#nc-root [class*="TopBar"] > [class*="TopBarButton"]:first-child svg,
+#nc-root [class*="StyledListItemTopBar"] > [class*="TopBarButton"]:first-child svg {
+    width: 16px !important;
+    height: 16px !important;
+    fill: currentColor !important;
+}
+
+/* Pulsante Cancella / Elimina (X Rossa ben distinta) */
+#nc-root [class*="TopBar"] > [class*="TopBarButton"]:last-child,
+#nc-root [class*="StyledListItemTopBar"] > [class*="TopBarButton"]:last-child {
+    background: var(--we-danger-light) !important;
+    border: 1.5px solid #F5B7B1 !important;
+    color: var(--we-danger) !important;
+}
+
+#nc-root [class*="TopBar"] > [class*="TopBarButton"]:last-child:hover,
+#nc-root [class*="StyledListItemTopBar"] > [class*="TopBarButton"]:last-child:hover {
+    background: var(--we-danger) !important;
+    border-color: var(--we-danger) !important;
+    color: #FFFFFF !important;
+}
+
+#nc-root [class*="TopBar"] > [class*="TopBarButton"]:last-child svg,
+#nc-root [class*="StyledListItemTopBar"] > [class*="TopBarButton"]:last-child svg {
+    width: 14px !important;
+    height: 14px !important;
+    fill: currentColor !important;
+}
+
+/* --------------------------------------------------------------------------
+   BLOCCO LIVELLO 1: CATEGORIE (Accento Terracotta Caldo)
+   -------------------------------------------------------------------------- */
+#nc-root [class*="ListControl"]:first-of-type > div > [class*="ListItem"],
+#nc-root [class*="ListControl"]:first-of-type > div > [class*="StyledListItem"] {
+    background: var(--we-cat-bg) !important;
+    border: 2px solid var(--we-cat-border) !important;
     border-radius: var(--we-radius-card) !important;
-    background: var(--we-bg-surface) !important;
-    box-shadow: var(--we-shadow-sm) !important;
-    margin-bottom: 14px !important;
-    padding: 16px !important;
-    transition: border-color 160ms ease, box-shadow 160ms ease;
+    margin-bottom: 24px !important;
+    padding: 0 !important;
+    overflow: hidden;
+    box-shadow: 0 4px 14px rgba(124, 54, 34, 0.08) !important;
 }
 
-#nc-root [class*="ListItem"]:hover,
-#nc-root [class*="StyledListItem"]:hover {
-    border-color: #BFAEA3 !important;
-    box-shadow: var(--we-shadow-md) !important;
+/* Barra intestazione categoria */
+#nc-root [class*="ListControl"]:first-of-type > div > [class*="ListItem"] > [class*="TopBar"],
+#nc-root [class*="ListControl"]:first-of-type > div > [class*="StyledListItem"] > [class*="StyledListItemTopBar"] {
+    background: var(--we-cat-bar) !important;
+    height: 42px !important;
+    padding: 4px 12px !important;
+    border-bottom: 1.5px solid var(--we-cat-border) !important;
+    font-size: 1.05rem !important;
+    font-weight: 700 !important;
+    color: var(--we-cat-title) !important;
 }
 
-/* Sezioni annidate (es. tag o immagini): sfondo e contrasto bilanciato */
+/* Etichetta riassuntiva categoria quando chiusa */
+#nc-root [class*="ListControl"]:first-of-type > div > [class*="ListItem"] [class*="NestedObjectLabel"],
+#nc-root [class*="ListControl"]:first-of-type > div > [class*="StyledListItem"] [class*="NestedObjectLabel"] {
+    background: #FFF8F5 !important;
+    padding: 12px 18px !important;
+    font-weight: 700 !important;
+    font-size: 1rem !important;
+    color: var(--we-cat-title) !important;
+}
+
+/* --------------------------------------------------------------------------
+   BLOCCO LIVELLO 2: PROGETTI (Accento Verde Salvia Artigianale)
+   -------------------------------------------------------------------------- */
 #nc-root [class*="ListItem"] [class*="ListItem"],
 #nc-root [class*="StyledListItem"] [class*="StyledListItem"] {
-    background: #FAF8F5 !important;
-    border: 1px dashed var(--we-border) !important;
-    box-shadow: none !important;
-    padding: 12px 14px !important;
-    margin-top: 8px !important;
-    margin-bottom: 8px !important;
-}
-
-/* Pulsanti "Aggiungi" e azioni primarie/secondarie */
-#nc-root button[class*="Button"] {
-    font-family: inherit !important;
-    font-weight: 600 !important;
+    background: var(--we-proj-bg) !important;
+    border: 2px solid var(--we-proj-border) !important;
     border-radius: var(--we-radius) !important;
-    font-size: 0.9rem !important;
-    transition: all 160ms ease !important;
-    cursor: pointer;
+    margin: 14px 12px !important;
+    padding: 0 !important;
+    box-shadow: 0 2px 8px rgba(43, 76, 43, 0.06) !important;
 }
 
-/* Pulsanti standard e Add */
-#nc-root [class*="ListControl"] > button,
-#nc-root [class*="AddButton"] {
-    background: var(--we-accent-light) !important;
-    color: var(--we-accent) !important;
-    border: 1.5px dashed var(--we-accent) !important;
-    padding: 8px 16px !important;
+/* Barra intestazione progetto */
+#nc-root [class*="ListItem"] [class*="ListItem"] > [class*="TopBar"],
+#nc-root [class*="StyledListItem"] [class*="StyledListItem"] > [class*="StyledListItemTopBar"] {
+    background: var(--we-proj-bar) !important;
+    height: 38px !important;
+    padding: 4px 10px !important;
+    border-bottom: 1.5px solid var(--we-proj-border) !important;
+    font-size: 0.95rem !important;
     font-weight: 700 !important;
-    margin-top: 8px !important;
+    color: var(--we-proj-title) !important;
 }
 
-#nc-root [class*="ListControl"] > button:hover,
-#nc-root [class*="AddButton"]:hover {
-    background: var(--we-accent) !important;
-    color: #FFFFFF !important;
-    border-style: solid !important;
-    transform: translateY(-1px);
+/* Etichetta riassuntiva progetto quando chiuso */
+#nc-root [class*="ListItem"] [class*="ListItem"] [class*="NestedObjectLabel"],
+#nc-root [class*="StyledListItem"] [class*="StyledListItem"] [class*="NestedObjectLabel"] {
+    background: #F4F8F4 !important;
+    padding: 10px 14px !important;
+    font-weight: 600 !important;
+    font-size: 0.92rem !important;
+    color: var(--we-proj-title) !important;
+}
+
+/* --------------------------------------------------------------------------
+   BLOCCO LIVELLO 3: FOTO E TAG (Nessuna tendina, layout pulito)
+   -------------------------------------------------------------------------- */
+#nc-root [class*="ListItem"] [class*="ListItem"] [class*="ListItem"],
+#nc-root [class*="StyledListItem"] [class*="StyledListItem"] [class*="StyledListItem"] {
+    background: var(--we-photo-bg) !important;
+    border: 1px solid var(--we-photo-border) !important;
+    border-radius: 6px !important;
+    margin: 8px 4px !important;
+    padding: 10px 12px !important;
+    box-shadow: none !important;
+}
+
+/* Intestazione foto/tag: compatta e discreta */
+#nc-root [class*="ListItem"] [class*="ListItem"] [class*="ListItem"] > [class*="TopBar"],
+#nc-root [class*="StyledListItem"] [class*="StyledListItem"] [class*="StyledListItem"] > [class*="StyledListItemTopBar"] {
+    background: #EAE6E1 !important;
+    height: 30px !important;
+    padding: 2px 8px !important;
+    border-bottom: 1px solid var(--we-photo-border) !important;
+    font-size: 0.84rem !important;
 }
 
 /* ==========================================================================
-   5. ANTEPRIMA MEDIA E IMMAGINI
+   5. PULSANTI "AGGIUNGI" CHIARI E INTUITIVI
+   ========================================================================== */
+
+#nc-root button[class*="AddButton"],
+#nc-root [class*="ListControl"] > div > button {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    border: 1.5px solid var(--we-accent) !important;
+    background: var(--we-accent-light) !important;
+    color: var(--we-accent) !important;
+    border-radius: var(--we-radius) !important;
+    padding: 7px 16px !important;
+    font-size: 0.88rem !important;
+    font-weight: 700 !important;
+    cursor: pointer !important;
+    margin: 8px 0 !important;
+    transition: all 160ms ease !important;
+}
+
+#nc-root button[class*="AddButton"]:hover,
+#nc-root [class*="ListControl"] > div > button:hover {
+    background: var(--we-accent) !important;
+    color: #FFFFFF !important;
+    transform: translateY(-1px);
+    box-shadow: 0 3px 8px rgba(163, 78, 54, 0.2);
+}
+
+/* ==========================================================================
+   6. ANTEPRIMA MEDIA & LOGIN
    ========================================================================== */
 
 #nc-root [class*="MediaLibrary"] img,
@@ -361,8 +374,8 @@ body {
     width: auto !important;
     height: auto !important;
     max-width: 100% !important;
-    max-height: 220px !important;
-    background: var(--we-bg-subtle);
+    max-height: 200px !important;
+    background: #FFFFFF;
     border: 1px solid var(--we-border);
     border-radius: var(--we-radius);
     padding: 4px;
@@ -370,45 +383,8 @@ body {
     object-position: center;
 }
 
-/* ==========================================================================
-   6. RESPONSIVE / DISPOSITIVI MOBILI
-   ========================================================================== */
-
-@media (max-width: 768px) {
-    #nc-root [class*="ControlPane"] {
-        padding: 16px 14px !important;
-    }
-}
-
-@media (max-width: 480px) {
-    #nc-root [class*="AuthenticationPage"] {
-        gap: 18px;
-        padding: 28px 18px;
-    }
-
-    #nc-root [class*="AuthenticationPage"] [class*="CustomIconWrapper"] {
-        height: 96px;
-    }
-
-    #nc-root [class*="AuthenticationPage"] [class*="CustomIconWrapper"] img {
-        left: 16px;
-        width: 60px !important;
-        height: 60px !important;
-    }
-
-    #nc-root [class*="AuthenticationPage"] [class*="CustomIconWrapper"]::after {
-        right: 10px;
-        left: 84px;
-        font-size: 1.65rem;
-    }
-
-    #nc-root [class*="MediaLibrary"] img,
-    #nc-root [class*="ImagePreview"] img,
-    #nc-root [class*="AssetPreview"] img,
-    #nc-root [class*="ImageControl"] img,
-    #nc-root img[src^="blob:"],
-    #nc-root img[src^="data:image/"],
-    #nc-root img[src*="images/uploads/"] {
-        max-height: 160px !important;
-    }
+#nc-root [class*="AuthenticationPage"] {
+    min-height: 100vh;
+    padding: 40px 20px;
+    background: var(--we-bg-main);
 }

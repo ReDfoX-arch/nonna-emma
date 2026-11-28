@@ -79,12 +79,12 @@ collections:
             summary: "{{fields.nome}}"
             collapsed: true
             min: 1
-            label_singular: Aggiungi categoria
+            label_singular: categoria
             fields:
               - label: Identificativo (URL)
                 name: id
                 widget: string
-                hint: "Univoco in tutto il catalogo, minuscolo e senza spazi (es. decorazioni). Non cambiarlo dopo la pubblicazione."
+                hint: "Univoco in tutto il catalogo, minuscolo e senza spazi (es. maglia, ricamo)."
                 pattern: ['^[a-z0-9]+(?:-[a-z0-9]+)*$', 'Usa lettere minuscole, numeri e trattini.']
               - label: Nome categoria
                 name: nome
@@ -97,25 +97,25 @@ collections:
                 widget: list
                 required: false
                 collapsed: false
-                label_singular: Aggiungi tag
+                label_singular: tag
                 field:
                   label: Parola / Tag
                   name: tag
                   widget: string
                   required: true
-                hint: "Applicati automaticamente a tutti i progetti e alle foto di questa categoria."
+                hint: "Tag ereditati da tutti i progetti di questa categoria."
               - label: Progetti
                 name: elementi
                 widget: list
                 summary: "{{fields.nome}}"
                 collapsed: true
                 min: 1
-                label_singular: Aggiungi nuovo progetto
+                label_singular: progetto
                 fields:
                   - label: Identificativo (URL)
                     name: id
                     widget: string
-                    hint: "Univoco in tutto il catalogo, minuscolo e senza spazi (es. cestino-uncinetto). Non cambiarlo dopo la pubblicazione."
+                    hint: "Univoco in tutto il catalogo, minuscolo e senza spazi (es. cestino-uncinetto)."
                     pattern: ['^[a-z0-9]+(?:-[a-z0-9]+)*$', 'Usa lettere minuscole, numeri e trattini.']
                   - label: Nome progetto
                     name: nome
@@ -129,7 +129,7 @@ collections:
                     min: 1
                     summary: "{{fields.percorso}}"
                     collapsed: false
-                    label_singular: Aggiungi foto
+                    label_singular: foto
                     fields:
                       - label: Foto
                         name: percorso
@@ -139,29 +139,11 @@ collections:
                         widget: list
                         required: false
                         collapsed: false
-                        label_singular: Aggiungi tag foto
+                        label_singular: parola chiave
                         field:
                           label: Tag foto
                           name: parola
                           widget: string
                           required: true
-                        hint: "Suggerimento per i filtri di ricerca sul sito."
+                        hint: "Parola chiave per filtrare la foto nella galleria."
                     hint: "Carica le foto del progetto nell'ordine di visualizzazione desiderato."
-                  - label: Pagina speciale (Opzionale)
-                    name: pagina
-                    widget: string
-                    required: false
-                    hint: "Lascia vuoto per la galleria standard. Inserisci prodotto.html solo se necessario."
-                    pattern: ['^prodotto\.html$', 'Lascia vuoto oppure inserisci prodotto.html.']
-          - label: "Suggerimenti per i tag (in fondo)"
-            name: suggerimenti_tag
-            widget: list
-            required: false
-            collapsed: true
-            label_singular: Aggiungi suggerimento
-            field:
-              label: Tag suggerito
-              name: tag
-              widget: string
-              required: true
-            hint: "Aggiungi i tag da proporre nei campi; elimina una voce per rimuoverla dai suggerimenti."
