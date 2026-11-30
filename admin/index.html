@@ -10,11 +10,14 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Satisfy&display=swap" rel="stylesheet">
     <link rel="icon" type="image/png" sizes="512x512" href="../images/brand/favicon.png">
-    <link rel="stylesheet" href="admin.css?v=9">
+    <link rel="stylesheet" href="admin.css?v=10">
     <link href="config.yml" type="text/yaml" rel="cms-config-url">
 </head>
 <body>
+    <!-- tag-autocomplete deve stare prima del CMS -->
     <script src="tag-autocomplete.js?v=2"></script>
+    <!-- admin-ui inietta i CSS dinamicamente DOPO il render di Decap -->
+    <script src="admin-ui.js?v=1"></script>
     <script src="https://unpkg.com/decap-cms@3.8.3/dist/decap-cms.js"></script>
 </body>
 </html>

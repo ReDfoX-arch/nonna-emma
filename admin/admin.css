@@ -1,88 +1,45 @@
 /* ==========================================================================
-   NONNA EMMA — Admin Panel v9  |  Design moderno e professionale
+   NONNA EMMA — Admin Base Styles v10
+   Nota: i CSS principali per lista/tag/foto sono iniettati da admin-ui.js
    ========================================================================== */
 
-/* --------------------------------------------------------------------------
-   0. VARIABILI DI DESIGN
-   -------------------------------------------------------------------------- */
 :root {
   color-scheme: light;
-
-  /* Tipografia */
-  --font-main: "Quicksand", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font: "Quicksand", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-brand: "Satisfy", cursive;
-
-  /* Palette base */
-  --bg-app:      #F5F2ED;
-  --bg-surface:  #FFFFFF;
-  --bg-sidebar:  #FDFAF6;
-
-  --text-h:      #1A130F;
-  --text-body:   #3D2E27;
-  --text-muted:  #7A6560;
-
-  --border:      #DDD4CC;
-  --border-focus:#A34E36;
-
-  --accent:      #A34E36;
-  --accent-h:    #862F18;
-  --accent-lt:   #FBF0EB;
-
-  --danger:      #C0392B;
-  --danger-lt:   #FDEDEC;
-
-  --radius-sm:   6px;
-  --radius-md:   10px;
-  --radius-lg:   14px;
-
-  --shadow-xs:   0 1px 3px rgba(0,0,0,.07);
-  --shadow-sm:   0 2px 8px rgba(0,0,0,.09);
-  --shadow-md:   0 4px 18px rgba(0,0,0,.11);
-
-  /* ---- Colori CATEGORIE (n-esima categoria ciclica) ---- */
-  /* Terracotta */
-  --cat-1-bg:    #FFF8F5; --cat-1-bd:  #D4895E; --cat-1-hd:  #7C3A1E; --cat-1-bar: #F5E6DC;
-  /* Verde salvia */
-  --cat-2-bg:    #F5FBF5; --cat-2-bd:  #72A873; --cat-2-hd:  #2B5A2D; --cat-2-bar: #DDEEDD;
-  /* Blu fiordaliso */
-  --cat-3-bg:    #F4F7FD; --cat-3-bd:  #6B92CB; --cat-3-hd:  #1E3F7A; --cat-3-bar: #D8E5F5;
-  /* Lavanda */
-  --cat-4-bg:    #FAF5FF; --cat-4-bd:  #9B7CC8; --cat-4-hd:  #4A2378; --cat-4-bar: #EAD9F7;
-  /* Giallo ocra */
-  --cat-5-bg:    #FDFBF0; --cat-5-bd:  #C2A43A; --cat-5-hd:  #6B5000; --cat-5-bar: #F3EABD;
-  /* Rosa pesca */
-  --cat-6-bg:    #FFF5F7; --cat-6-bd:  #D47B9A; --cat-6-hd:  #7A1C3A; --cat-6-bar: #F5D8E2;
-
-  /* ---- Colori PROGETTI (n-esimo progetto nella cat ciclico) ---- */
-  --proj-a-bg:   #FAFFF8; --proj-a-bd: #90C490; --proj-a-hd: #235A23;
-  --proj-b-bg:   #F8FAFF; --proj-b-bd: #90AADD; --proj-b-hd: #1A3870;
-  --proj-c-bg:   #FFFDF5; --proj-c-bd: #D4B84A; --proj-c-hd: #5A4200;
-  --proj-d-bg:   #FFF8FC; --proj-d-bd: #CC88AA; --proj-d-hd: #6A1A40;
+  --bg: #F5F2ED;
+  --surface: #FFFFFF;
+  --accent: #A34E36;
+  --accent-h: #862F18;
+  --accent-lt: #FBF0EB;
+  --text-h: #1A130F;
+  --text: #3D2E27;
+  --muted: #7A6560;
+  --border: #DDD4CC;
+  --danger: #C0392B;
+  --danger-lt: #FDEDEC;
+  --r: 8px;
+  --r-lg: 14px;
 }
 
-/* --------------------------------------------------------------------------
-   1. RESET & BASE
-   -------------------------------------------------------------------------- */
 html, body, #nc-root { min-height: 100%; }
 
 body {
   margin: 0;
-  background: var(--bg-app);
-  color: var(--text-body);
-  font-family: var(--font-main);
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
   -webkit-font-smoothing: antialiased;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
 
-/* --------------------------------------------------------------------------
-   2. HEADER
-   -------------------------------------------------------------------------- */
+/* ---- HEADER ---- */
 #nc-root [class*="AppHeader"] {
-  background: var(--bg-surface) !important;
+  background: var(--surface) !important;
   border-bottom: 1px solid var(--border) !important;
-  box-shadow: var(--shadow-xs) !important;
-  min-height: 54px;
+  box-shadow: 0 1px 6px rgba(0,0,0,0.06) !important;
+  min-height: 52px;
 }
 
 #nc-root [class*="AppHeader"] [class*="CustomIconWrapper"] {
@@ -98,8 +55,8 @@ body {
 }
 
 #nc-root [class*="AppHeader"] [class*="CustomIconWrapper"] img {
-  width: 34px;
-  height: 34px;
+  width: 32px;
+  height: 32px;
   object-fit: contain;
 }
 
@@ -111,19 +68,17 @@ body {
   white-space: nowrap;
 }
 
-/* --------------------------------------------------------------------------
-   3. SIDEBAR
-   -------------------------------------------------------------------------- */
+/* ---- SIDEBAR ---- */
 #nc-root [class*="Sidebar"] {
-  background: var(--bg-sidebar) !important;
+  background: #FDFAF6 !important;
   border-right: 1px solid var(--border) !important;
 }
 
 #nc-root [class*="Sidebar"] a {
   font-weight: 600;
-  font-size: 0.9rem;
-  color: var(--text-body);
-  border-radius: var(--radius-sm);
+  font-size: 0.88rem;
+  color: var(--text);
+  border-radius: var(--r);
   margin: 3px 8px;
   padding: 8px 14px;
   display: block;
@@ -136,594 +91,38 @@ body {
   color: var(--accent);
 }
 
-/* --------------------------------------------------------------------------
-   4. PANNELLO DI CONTROLLO — LARGHEZZA MASSIMA E SPAZIATURA
-   -------------------------------------------------------------------------- */
+/* ---- PANNELLO EDITING ---- */
 #nc-root [class*="ControlPane"],
 #nc-root [class*="EditorControlPane"] {
   max-width: 1300px !important;
   width: 97% !important;
   margin: 0 auto !important;
-  padding: 20px 24px 40px !important;
+  padding: 20px 24px 50px !important;
 }
 
 #nc-root [class*="CollectionPage"] { max-width: 100% !important; }
 
-/* --------------------------------------------------------------------------
-   5. LABEL & CAMPI
-   -------------------------------------------------------------------------- */
-#nc-root label,
-#nc-root [class*="FieldLabel"] {
-  font-weight: 700 !important;
-  font-size: 0.8rem !important;
-  letter-spacing: .06em !important;
-  text-transform: uppercase !important;
-  color: var(--text-h) !important;
-  margin-bottom: 5px !important;
-  display: block;
-}
-
-#nc-root [class*="FieldHint"] {
-  font-size: 0.75rem !important;
-  color: var(--text-muted) !important;
-  margin-top: 4px !important;
-  font-weight: 500;
-  line-height: 1.4;
-}
-
-#nc-root input:not([type="checkbox"]):not([type="radio"]),
-#nc-root textarea,
-#nc-root select {
-  border: 1.5px solid var(--border) !important;
-  border-radius: var(--radius-sm) !important;
-  padding: 7px 11px !important;
-  font-size: 0.88rem !important;
-  font-family: var(--font-main) !important;
-  background: var(--bg-surface) !important;
-  color: var(--text-h) !important;
-  transition: border-color 150ms, box-shadow 150ms;
-  width: 100%;
-}
-
-#nc-root input:focus,
-#nc-root textarea:focus,
-#nc-root select:focus {
-  border-color: var(--border-focus) !important;
-  outline: none !important;
-  box-shadow: 0 0 0 3px rgba(163,78,54,.15) !important;
-}
-
-#nc-root textarea { min-height: 72px !important; resize: vertical; }
-
-/* --------------------------------------------------------------------------
-   6. DRAG ICON — nascosta
-   -------------------------------------------------------------------------- */
-#nc-root [class*="DragIconContainer"],
-#nc-root span[class*="TopBarButtonSpan"] {
-  display: none !important;
-}
-
-/* --------------------------------------------------------------------------
-   7. BOTTONI INLINE TopBar — espandi / elimina
-   -------------------------------------------------------------------------- */
-#nc-root [class*="TopBarButton"] {
-  width: 28px !important;
-  height: 28px !important;
-  min-width: 28px !important;
-  border-radius: var(--radius-sm) !important;
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  cursor: pointer !important;
-  transition: all 130ms !important;
-  margin: 0 3px !important;
-  flex-shrink: 0;
-}
-
-/* Espandi (primo pulsante) */
-#nc-root [class*="TopBar"] > [class*="TopBarButton"]:first-child,
-#nc-root [class*="StyledListItemTopBar"] > [class*="TopBarButton"]:first-child {
-  background: rgba(255,255,255,.85) !important;
-  border: 1.5px solid var(--border) !important;
-  color: var(--text-h) !important;
-}
-#nc-root [class*="TopBar"] > [class*="TopBarButton"]:first-child:hover,
-#nc-root [class*="StyledListItemTopBar"] > [class*="TopBarButton"]:first-child:hover {
-  background: var(--accent) !important;
-  border-color: var(--accent) !important;
-  color: #fff !important;
-}
-#nc-root [class*="TopBar"] > [class*="TopBarButton"]:first-child svg,
-#nc-root [class*="StyledListItemTopBar"] > [class*="TopBarButton"]:first-child svg {
-  width: 14px !important; height: 14px !important; fill: currentColor !important;
-}
-
-/* Elimina (ultimo pulsante) */
-#nc-root [class*="TopBar"] > [class*="TopBarButton"]:last-child,
-#nc-root [class*="StyledListItemTopBar"] > [class*="TopBarButton"]:last-child {
-  background: var(--danger-lt) !important;
-  border: 1.5px solid #F5B7B1 !important;
-  color: var(--danger) !important;
-}
-#nc-root [class*="TopBar"] > [class*="TopBarButton"]:last-child:hover,
-#nc-root [class*="StyledListItemTopBar"] > [class*="TopBarButton"]:last-child:hover {
-  background: var(--danger) !important;
-  border-color: var(--danger) !important;
-  color: #fff !important;
-}
-#nc-root [class*="TopBar"] > [class*="TopBarButton"]:last-child svg,
-#nc-root [class*="StyledListItemTopBar"] > [class*="TopBarButton"]:last-child svg {
-  width: 12px !important; height: 12px !important; fill: currentColor !important;
-}
-
-/* --------------------------------------------------------------------------
-   8. BLOCCHI CATEGORIA — colore 1 (Terracotta) — tutti come base
-   -------------------------------------------------------------------------- */
-
-/* Layout container liste a livello root */
-#nc-root [class*="ListControl"] > [class*="SortableList"],
-#nc-root [class*="ListControl"] > div {
-  display: flex !important;
-  flex-direction: column !important;
-  gap: 16px !important;
-}
-
-/* Card categoria — base terracotta */
-#nc-root [class*="ListControl"]:first-of-type > div > [class*="ListItem"],
-#nc-root [class*="ListControl"]:first-of-type > div > [class*="StyledListItem"] {
-  background: var(--cat-1-bg) !important;
-  border: 2px solid var(--cat-1-bd) !important;
-  border-radius: var(--radius-lg) !important;
-  overflow: hidden !important;
-  box-shadow: var(--shadow-sm) !important;
-  margin-bottom: 0 !important;
-  transition: box-shadow 200ms;
-}
-#nc-root [class*="ListControl"]:first-of-type > div > [class*="ListItem"]:hover,
-#nc-root [class*="ListControl"]:first-of-type > div > [class*="StyledListItem"]:hover {
-  box-shadow: var(--shadow-md) !important;
-}
-
-/* Header barra categoria */
-#nc-root [class*="ListControl"]:first-of-type > div > [class*="ListItem"] > [class*="TopBar"],
-#nc-root [class*="ListControl"]:first-of-type > div > [class*="StyledListItem"] > [class*="StyledListItemTopBar"] {
-  background: var(--cat-1-bar) !important;
-  border-bottom: 2px solid var(--cat-1-bd) !important;
-  min-height: 44px !important;
-  padding: 6px 14px !important;
-  font-size: 1rem !important;
-  font-weight: 700 !important;
-  color: var(--cat-1-hd) !important;
-  display: flex !important;
-  align-items: center !important;
-  gap: 8px !important;
-}
-
-/* Etichetta chiusa categoria */
-#nc-root [class*="ListControl"]:first-of-type > div > [class*="ListItem"] [class*="NestedObjectLabel"],
-#nc-root [class*="ListControl"]:first-of-type > div > [class*="StyledListItem"] [class*="NestedObjectLabel"] {
-  padding: 10px 16px !important;
-  font-weight: 700 !important;
-  font-size: 0.95rem !important;
-  color: var(--cat-1-hd) !important;
-  background: transparent !important;
-}
-
-/* ----------
-   8b. COLORI PER CATEGORIA — nth-child (ciclo 1–6)
-   Usare :nth-child sull'elemento ListItem figlio del container
-   ---------- */
-
-/* CAT 1 — terracotta (già impostata come default sopra) */
-
-/* CAT 2 — Verde salvia */
-#nc-root [class*="ListControl"]:first-of-type > div > [class*="ListItem"]:nth-child(2),
-#nc-root [class*="ListControl"]:first-of-type > div > [class*="StyledListItem"]:nth-child(2) {
-  background: var(--cat-2-bg) !important;
-  border-color: var(--cat-2-bd) !important;
-}
-#nc-root [class*="ListControl"]:first-of-type > div > [class*="ListItem"]:nth-child(2) > [class*="TopBar"],
-#nc-root [class*="ListControl"]:first-of-type > div > [class*="StyledListItem"]:nth-child(2) > [class*="StyledListItemTopBar"] {
-  background: var(--cat-2-bar) !important;
-  border-color: var(--cat-2-bd) !important;
-  color: var(--cat-2-hd) !important;
-}
-#nc-root [class*="ListControl"]:first-of-type > div > [class*="ListItem"]:nth-child(2) [class*="NestedObjectLabel"],
-#nc-root [class*="ListControl"]:first-of-type > div > [class*="StyledListItem"]:nth-child(2) [class*="NestedObjectLabel"] {
-  color: var(--cat-2-hd) !important;
-}
-
-/* CAT 3 — Blu fiordaliso */
-#nc-root [class*="ListControl"]:first-of-type > div > [class*="ListItem"]:nth-child(3),
-#nc-root [class*="ListControl"]:first-of-type > div > [class*="StyledListItem"]:nth-child(3) {
-  background: var(--cat-3-bg) !important;
-  border-color: var(--cat-3-bd) !important;
-}
-#nc-root [class*="ListControl"]:first-of-type > div > [class*="ListItem"]:nth-child(3) > [class*="TopBar"],
-#nc-root [class*="ListControl"]:first-of-type > div > [class*="StyledListItem"]:nth-child(3) > [class*="StyledListItemTopBar"] {
-  background: var(--cat-3-bar) !important;
-  border-color: var(--cat-3-bd) !important;
-  color: var(--cat-3-hd) !important;
-}
-#nc-root [class*="ListControl"]:first-of-type > div > [class*="ListItem"]:nth-child(3) [class*="NestedObjectLabel"],
-#nc-root [class*="ListControl"]:first-of-type > div > [class*="StyledListItem"]:nth-child(3) [class*="NestedObjectLabel"] {
-  color: var(--cat-3-hd) !important;
-}
-
-/* CAT 4 — Lavanda */
-#nc-root [class*="ListControl"]:first-of-type > div > [class*="ListItem"]:nth-child(4),
-#nc-root [class*="ListControl"]:first-of-type > div > [class*="StyledListItem"]:nth-child(4) {
-  background: var(--cat-4-bg) !important;
-  border-color: var(--cat-4-bd) !important;
-}
-#nc-root [class*="ListControl"]:first-of-type > div > [class*="ListItem"]:nth-child(4) > [class*="TopBar"],
-#nc-root [class*="ListControl"]:first-of-type > div > [class*="StyledListItem"]:nth-child(4) > [class*="StyledListItemTopBar"] {
-  background: var(--cat-4-bar) !important;
-  border-color: var(--cat-4-bd) !important;
-  color: var(--cat-4-hd) !important;
-}
-#nc-root [class*="ListControl"]:first-of-type > div > [class*="ListItem"]:nth-child(4) [class*="NestedObjectLabel"],
-#nc-root [class*="ListControl"]:first-of-type > div > [class*="StyledListItem"]:nth-child(4) [class*="NestedObjectLabel"] {
-  color: var(--cat-4-hd) !important;
-}
-
-/* CAT 5 — Ocra */
-#nc-root [class*="ListControl"]:first-of-type > div > [class*="ListItem"]:nth-child(5),
-#nc-root [class*="ListControl"]:first-of-type > div > [class*="StyledListItem"]:nth-child(5) {
-  background: var(--cat-5-bg) !important;
-  border-color: var(--cat-5-bd) !important;
-}
-#nc-root [class*="ListControl"]:first-of-type > div > [class*="ListItem"]:nth-child(5) > [class*="TopBar"],
-#nc-root [class*="ListControl"]:first-of-type > div > [class*="StyledListItem"]:nth-child(5) > [class*="StyledListItemTopBar"] {
-  background: var(--cat-5-bar) !important;
-  border-color: var(--cat-5-bd) !important;
-  color: var(--cat-5-hd) !important;
-}
-#nc-root [class*="ListControl"]:first-of-type > div > [class*="ListItem"]:nth-child(5) [class*="NestedObjectLabel"],
-#nc-root [class*="ListControl"]:first-of-type > div > [class*="StyledListItem"]:nth-child(5) [class*="NestedObjectLabel"] {
-  color: var(--cat-5-hd) !important;
-}
-
-/* CAT 6 — Rosa pesca */
-#nc-root [class*="ListControl"]:first-of-type > div > [class*="ListItem"]:nth-child(6),
-#nc-root [class*="ListControl"]:first-of-type > div > [class*="StyledListItem"]:nth-child(6) {
-  background: var(--cat-6-bg) !important;
-  border-color: var(--cat-6-bd) !important;
-}
-#nc-root [class*="ListControl"]:first-of-type > div > [class*="ListItem"]:nth-child(6) > [class*="TopBar"],
-#nc-root [class*="ListControl"]:first-of-type > div > [class*="StyledListItem"]:nth-child(6) > [class*="StyledListItemTopBar"] {
-  background: var(--cat-6-bar) !important;
-  border-color: var(--cat-6-bd) !important;
-  color: var(--cat-6-hd) !important;
-}
-#nc-root [class*="ListControl"]:first-of-type > div > [class*="ListItem"]:nth-child(6) [class*="NestedObjectLabel"],
-#nc-root [class*="ListControl"]:first-of-type > div > [class*="StyledListItem"]:nth-child(6) [class*="NestedObjectLabel"] {
-  color: var(--cat-6-hd) !important;
-}
-
-/* CAT 7+ — cicla sul terracotta per default (già coperto) */
-
-/* --------------------------------------------------------------------------
-   9. BLOCCHI PROGETTO — LAYOUT A DUE COLONNE (sinistra info, destra foto)
-   -------------------------------------------------------------------------- */
-
-/* Container progetti all'interno di una categoria */
-#nc-root [class*="ListItem"] > [class*="ObjectControl"],
-#nc-root [class*="StyledListItem"] > [class*="ObjectControl"] {
-  padding: 16px 18px !important;
-}
-
-/* Ogni progetto (livello 2) */
-#nc-root [class*="ListItem"] [class*="ListItem"],
-#nc-root [class*="StyledListItem"] [class*="StyledListItem"] {
-  background: var(--proj-a-bg) !important;
-  border: 1.5px solid var(--proj-a-bd) !important;
-  border-radius: var(--radius-md) !important;
-  margin: 10px 0 !important;
-  overflow: hidden !important;
-  box-shadow: var(--shadow-xs) !important;
-  transition: box-shadow 200ms;
-}
-#nc-root [class*="ListItem"] [class*="ListItem"]:hover,
-#nc-root [class*="StyledListItem"] [class*="StyledListItem"]:hover {
-  box-shadow: var(--shadow-sm) !important;
-}
-
-/* Header barra progetto */
-#nc-root [class*="ListItem"] [class*="ListItem"] > [class*="TopBar"],
-#nc-root [class*="StyledListItem"] [class*="StyledListItem"] > [class*="StyledListItemTopBar"] {
-  background: rgba(144,196,144,.22) !important;
-  border-bottom: 1.5px solid var(--proj-a-bd) !important;
-  min-height: 38px !important;
-  padding: 5px 12px !important;
-  font-size: 0.88rem !important;
-  font-weight: 700 !important;
-  color: var(--proj-a-hd) !important;
-  display: flex !important;
-  align-items: center !important;
-  gap: 8px !important;
-}
-
-/* Etichetta chiusa progetto */
-#nc-root [class*="ListItem"] [class*="ListItem"] [class*="NestedObjectLabel"],
-#nc-root [class*="StyledListItem"] [class*="StyledListItem"] [class*="NestedObjectLabel"] {
-  padding: 8px 14px !important;
-  font-size: 0.88rem !important;
-  font-weight: 600 !important;
-  color: var(--proj-a-hd) !important;
-  background: transparent !important;
-}
-
-/* Colori alternativi progetti (nth-child 2, 3, 4) */
-#nc-root [class*="ListItem"] [class*="ListItem"]:nth-child(2),
-#nc-root [class*="StyledListItem"] [class*="StyledListItem"]:nth-child(2) {
-  background: var(--proj-b-bg) !important;
-  border-color: var(--proj-b-bd) !important;
-}
-#nc-root [class*="ListItem"] [class*="ListItem"]:nth-child(2) > [class*="TopBar"],
-#nc-root [class*="StyledListItem"] [class*="StyledListItem"]:nth-child(2) > [class*="StyledListItemTopBar"] {
-  background: rgba(144,170,221,.2) !important;
-  border-color: var(--proj-b-bd) !important;
-  color: var(--proj-b-hd) !important;
-}
-#nc-root [class*="ListItem"] [class*="ListItem"]:nth-child(2) [class*="NestedObjectLabel"],
-#nc-root [class*="StyledListItem"] [class*="StyledListItem"]:nth-child(2) [class*="NestedObjectLabel"] {
-  color: var(--proj-b-hd) !important;
-}
-
-#nc-root [class*="ListItem"] [class*="ListItem"]:nth-child(3),
-#nc-root [class*="StyledListItem"] [class*="StyledListItem"]:nth-child(3) {
-  background: var(--proj-c-bg) !important;
-  border-color: var(--proj-c-bd) !important;
-}
-#nc-root [class*="ListItem"] [class*="ListItem"]:nth-child(3) > [class*="TopBar"],
-#nc-root [class*="StyledListItem"] [class*="StyledListItem"]:nth-child(3) > [class*="StyledListItemTopBar"] {
-  background: rgba(212,184,74,.2) !important;
-  border-color: var(--proj-c-bd) !important;
-  color: var(--proj-c-hd) !important;
-}
-#nc-root [class*="ListItem"] [class*="ListItem"]:nth-child(3) [class*="NestedObjectLabel"],
-#nc-root [class*="StyledListItem"] [class*="StyledListItem"]:nth-child(3) [class*="NestedObjectLabel"] {
-  color: var(--proj-c-hd) !important;
-}
-
-#nc-root [class*="ListItem"] [class*="ListItem"]:nth-child(4n),
-#nc-root [class*="StyledListItem"] [class*="StyledListItem"]:nth-child(4n) {
-  background: var(--proj-d-bg) !important;
-  border-color: var(--proj-d-bd) !important;
-}
-#nc-root [class*="ListItem"] [class*="ListItem"]:nth-child(4n) > [class*="TopBar"],
-#nc-root [class*="StyledListItem"] [class*="StyledListItem"]:nth-child(4n) > [class*="StyledListItemTopBar"] {
-  background: rgba(204,136,170,.2) !important;
-  border-color: var(--proj-d-bd) !important;
-  color: var(--proj-d-hd) !important;
-}
-#nc-root [class*="ListItem"] [class*="ListItem"]:nth-child(4n) [class*="NestedObjectLabel"],
-#nc-root [class*="StyledListItem"] [class*="StyledListItem"]:nth-child(4n) [class*="NestedObjectLabel"] {
-  color: var(--proj-d-hd) !important;
-}
-
-/* --------------------------------------------------------------------------
-   10. LAYOUT INTERNO PROGETTO — GRIGLIA 2 COLONNE
-       Colonna SX: ID, Nome, Descrizione
-       Colonna DX: Foto + tag
-   -------------------------------------------------------------------------- */
-
-/* Il container ObjectControl dentro un progetto */
-#nc-root [class*="ListItem"] [class*="ListItem"] > [class*="ObjectControl"],
-#nc-root [class*="StyledListItem"] [class*="StyledListItem"] > [class*="ObjectControl"] {
-  display: grid !important;
-  grid-template-columns: 1fr 1fr !important;
-  gap: 12px 20px !important;
-  padding: 14px 16px !important;
-  align-items: start !important;
-}
-
-/* I campi stringa/testo del progetto occupano colonna SX */
-#nc-root [class*="ListItem"] [class*="ListItem"] > [class*="ObjectControl"] > [class*="StringControl"],
-#nc-root [class*="ListItem"] [class*="ListItem"] > [class*="ObjectControl"] > [class*="TextControl"],
-#nc-root [class*="ListItem"] [class*="ListItem"] > [class*="ObjectControl"] > div[class*="StringControl"],
-#nc-root [class*="ListItem"] [class*="ListItem"] > [class*="ObjectControl"] > div[class*="TextControl"],
-#nc-root [class*="StyledListItem"] [class*="StyledListItem"] > [class*="ObjectControl"] > [class*="StringControl"],
-#nc-root [class*="StyledListItem"] [class*="StyledListItem"] > [class*="ObjectControl"] > [class*="TextControl"],
-#nc-root [class*="StyledListItem"] [class*="StyledListItem"] > [class*="ObjectControl"] > div[class*="StringControl"],
-#nc-root [class*="StyledListItem"] [class*="StyledListItem"] > [class*="ObjectControl"] > div[class*="TextControl"] {
-  grid-column: 1 !important;
-}
-
-/* Il campo ListControl (foto/immagini) va a DX e si allunga tutta l'altezza */
-#nc-root [class*="ListItem"] [class*="ListItem"] > [class*="ObjectControl"] > [class*="ListControl"],
-#nc-root [class*="StyledListItem"] [class*="StyledListItem"] > [class*="ObjectControl"] > [class*="ListControl"] {
-  grid-column: 2 !important;
-  grid-row: 1 / -1 !important;
-}
-
-/* --------------------------------------------------------------------------
-   11. BLOCCHI FOTO — compatti, card orizzontale (anteprima + tag affiancati)
-   -------------------------------------------------------------------------- */
-
-/* Card foto (livello 3) */
-#nc-root [class*="ListItem"] [class*="ListItem"] [class*="ListItem"],
-#nc-root [class*="StyledListItem"] [class*="StyledListItem"] [class*="StyledListItem"] {
-  background: #FFFFFF !important;
-  border: 1px solid var(--border) !important;
-  border-radius: var(--radius-md) !important;
-  margin: 6px 0 !important;
-  padding: 0 !important;
-  box-shadow: var(--shadow-xs) !important;
-  overflow: hidden !important;
-}
-
-/* Barra superiore foto */
-#nc-root [class*="ListItem"] [class*="ListItem"] [class*="ListItem"] > [class*="TopBar"],
-#nc-root [class*="StyledListItem"] [class*="StyledListItem"] [class*="StyledListItem"] > [class*="StyledListItemTopBar"] {
-  background: #F4F0EB !important;
+/* ---- TOOLBAR SALVA ---- */
+#nc-root [class*="ToolbarContainer"],
+#nc-root [class*="EditorToolbar"] {
+  background: var(--surface) !important;
   border-bottom: 1px solid var(--border) !important;
-  min-height: 32px !important;
-  padding: 4px 10px !important;
-  font-size: 0.78rem !important;
-  font-weight: 600 !important;
-  color: var(--text-muted) !important;
-  letter-spacing: .03em;
-  display: flex !important;
-  align-items: center !important;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.05) !important;
+  padding: 8px 20px !important;
 }
 
-/* Interno foto — layout orizzontale: anteprima | campo upload | tag */
-#nc-root [class*="ListItem"] [class*="ListItem"] [class*="ListItem"] > [class*="ObjectControl"],
-#nc-root [class*="StyledListItem"] [class*="StyledListItem"] [class*="StyledListItem"] > [class*="ObjectControl"] {
-  display: grid !important;
-  grid-template-columns: auto 1fr !important;
-  gap: 10px 14px !important;
-  padding: 10px 12px !important;
-  align-items: start !important;
-}
-
-/* Il campo immagine nella foto va a SX */
-#nc-root [class*="ListItem"] [class*="ListItem"] [class*="ListItem"] [class*="ImageControl"],
-#nc-root [class*="StyledListItem"] [class*="StyledListItem"] [class*="StyledListItem"] [class*="ImageControl"],
-#nc-root [class*="ListItem"] [class*="ListItem"] [class*="ListItem"] [class*="FileControl"],
-#nc-root [class*="StyledListItem"] [class*="StyledListItem"] [class*="StyledListItem"] [class*="FileControl"] {
-  grid-column: 1 !important;
-  min-width: 110px !important;
-  max-width: 130px !important;
-}
-
-/* Il campo tag/lista della foto va a DX */
-#nc-root [class*="ListItem"] [class*="ListItem"] [class*="ListItem"] [class*="ListControl"],
-#nc-root [class*="StyledListItem"] [class*="StyledListItem"] [class*="StyledListItem"] [class*="ListControl"] {
-  grid-column: 2 !important;
-}
-
-/* --------------------------------------------------------------------------
-   12. TAG come badge pill — senza dropdown, inline compatti
-   -------------------------------------------------------------------------- */
-
-/* Il container SortableList dei tag diventa flex-wrap */
-#nc-root [class*="ListItem"] [class*="ListItem"] [class*="ListItem"] [class*="ListControl"] > div,
-#nc-root [class*="StyledListItem"] [class*="StyledListItem"] [class*="StyledListItem"] [class*="ListControl"] > div,
-#nc-root [class*="ListControl"]:not(:first-of-type) > div {
-  display: flex !important;
-  flex-direction: row !important;
-  flex-wrap: wrap !important;
-  gap: 6px !important;
-  align-items: center !important;
-}
-
-/* Ogni item tag */
-#nc-root [class*="ListItem"] [class*="ListItem"] [class*="ListItem"] [class*="ListControl"] [class*="ListItem"],
-#nc-root [class*="ListItem"] [class*="ListItem"] [class*="ListItem"] [class*="ListControl"] [class*="StyledListItem"],
-#nc-root [class*="StyledListItem"] [class*="StyledListItem"] [class*="StyledListItem"] [class*="ListControl"] [class*="ListItem"],
-#nc-root [class*="StyledListItem"] [class*="StyledListItem"] [class*="StyledListItem"] [class*="ListControl"] [class*="StyledListItem"] {
-  background: #EFF6FF !important;
-  border: 1px solid #BFDBFE !important;
-  border-radius: 20px !important;
-  padding: 2px 6px 2px 10px !important;
-  margin: 0 !important;
-  box-shadow: none !important;
-  display: inline-flex !important;
-  align-items: center !important;
-  gap: 4px !important;
-  font-size: 0.82rem !important;
-  font-weight: 600 !important;
-  color: #1E40AF !important;
-  min-width: 0 !important;
-  max-width: 220px !important;
-  flex-shrink: 0;
-}
-
-/* Barra superiore di ogni tag — NASCOSTA (è solo testo inline, non serve header) */
-#nc-root [class*="ListItem"] [class*="ListItem"] [class*="ListItem"] [class*="ListControl"] [class*="ListItem"] > [class*="TopBar"],
-#nc-root [class*="StyledListItem"] [class*="StyledListItem"] [class*="StyledListItem"] [class*="ListControl"] [class*="StyledListItem"] > [class*="StyledListItemTopBar"] {
-  display: none !important;
-}
-
-/* Il campo di testo dentro ogni tag: compatto inline */
-#nc-root [class*="ListItem"] [class*="ListItem"] [class*="ListItem"] [class*="ListControl"] [class*="ListItem"] input,
-#nc-root [class*="StyledListItem"] [class*="StyledListItem"] [class*="StyledListItem"] [class*="ListControl"] [class*="StyledListItem"] input {
-  border: none !important;
-  background: transparent !important;
-  padding: 0 !important;
-  font-size: 0.82rem !important;
-  font-weight: 600 !important;
-  color: #1E40AF !important;
-  min-width: 60px !important;
-  width: auto !important;
-  box-shadow: none !important;
-}
-#nc-root [class*="ListItem"] [class*="ListItem"] [class*="ListItem"] [class*="ListControl"] [class*="ListItem"] input:focus,
-#nc-root [class*="StyledListItem"] [class*="StyledListItem"] [class*="StyledListItem"] [class*="ListControl"] [class*="StyledListItem"] input:focus {
-  box-shadow: none !important;
-  border-bottom: 1.5px solid #3B82F6 !important;
-}
-
-/* Pulsante elimina TAG — micro × rosso */
-#nc-root [class*="ListItem"] [class*="ListItem"] [class*="ListItem"] [class*="ListControl"] [class*="ListItem"] > [class*="TopBarButton"]:last-child,
-#nc-root [class*="StyledListItem"] [class*="StyledListItem"] [class*="StyledListItem"] [class*="ListControl"] [class*="StyledListItem"] > [class*="TopBarButton"]:last-child {
-  width: 18px !important;
-  height: 18px !important;
-  min-width: 18px !important;
-  border-radius: 50% !important;
-  background: #FEE2E2 !important;
-  border-color: #FCA5A5 !important;
-  color: #DC2626 !important;
-  margin: 0 !important;
-}
-
-/* Tag area in categorie (tag_generali) — stesso stile pill */
-#nc-root [class*="ListControl"]:first-of-type > div > [class*="ListItem"] > [class*="ObjectControl"] > [class*="ListControl"] > div,
-#nc-root [class*="ListControl"]:first-of-type > div > [class*="StyledListItem"] > [class*="ObjectControl"] > [class*="ListControl"] > div {
-  display: flex !important;
-  flex-direction: row !important;
-  flex-wrap: wrap !important;
-  gap: 6px !important;
-  padding: 8px 0 !important;
-}
-
-/* --------------------------------------------------------------------------
-   13. PULSANTE "AGGIUNGI" — compatto, inline, contestuale
-   -------------------------------------------------------------------------- */
-#nc-root button[class*="AddButton"],
-#nc-root [class*="ListControl"] > div > button,
-#nc-root [class*="ListControl"] > button {
-  display: inline-flex !important;
-  align-items: center !important;
-  gap: 5px !important;
-  border: 1.5px solid var(--accent) !important;
-  background: var(--accent-lt) !important;
-  color: var(--accent) !important;
-  border-radius: 20px !important;
-  padding: 5px 14px !important;
-  font-size: 0.82rem !important;
+#nc-root [class*="ToolbarContainer"] button,
+#nc-root [class*="EditorToolbar"] button {
+  border-radius: var(--r) !important;
+  font-family: var(--font) !important;
   font-weight: 700 !important;
-  font-family: var(--font-main) !important;
-  cursor: pointer !important;
-  margin: 8px 0 4px !important;
+  font-size: 0.88rem !important;
+  padding: 8px 18px !important;
   transition: all 150ms !important;
-  letter-spacing: .02em;
-  white-space: nowrap;
-}
-#nc-root button[class*="AddButton"]:hover,
-#nc-root [class*="ListControl"] > div > button:hover,
-#nc-root [class*="ListControl"] > button:hover {
-  background: var(--accent) !important;
-  color: #fff !important;
-  transform: translateY(-1px);
-  box-shadow: 0 3px 10px rgba(163,78,54,.22);
+  cursor: pointer !important;
 }
 
-/* Pulsante aggiungi TAG — ancora più piccolo (è dentro un pill-row) */
-#nc-root [class*="ListItem"] [class*="ListItem"] [class*="ListItem"] [class*="ListControl"] > div > button,
-#nc-root [class*="StyledListItem"] [class*="StyledListItem"] [class*="StyledListItem"] [class*="ListControl"] > div > button {
-  padding: 3px 10px !important;
-  font-size: 0.75rem !important;
-  border-radius: 20px !important;
-  margin: 0 !important;
-}
-
-/* --------------------------------------------------------------------------
-   14. ANTEPRIMA IMMAGINE — dimensioni moderate e bordi arrotondati
-   -------------------------------------------------------------------------- */
+/* ---- IMMAGINI ANTEPRIMA ---- */
 #nc-root [class*="MediaLibrary"] img,
 #nc-root [class*="ImagePreview"] img,
 #nc-root [class*="AssetPreview"] img,
@@ -731,129 +130,18 @@ body {
 #nc-root img[src^="blob:"],
 #nc-root img[src^="data:image/"],
 #nc-root img[src*="images/uploads/"] {
-  max-width: 120px !important;
-  max-height: 100px !important;
+  max-width: 100px !important;
+  max-height: 80px !important;
   width: auto !important;
   height: auto !important;
-  border-radius: var(--radius-sm) !important;
+  border-radius: 6px !important;
   border: 1px solid var(--border) !important;
   object-fit: cover !important;
   display: block !important;
   background: #fff;
 }
 
-/* --------------------------------------------------------------------------
-   15. PULSANTE UPLOAD IMMAGINE — compatto
-   -------------------------------------------------------------------------- */
-#nc-root [class*="ImageControl"] button,
-#nc-root [class*="FileControl"] button {
-  padding: 5px 12px !important;
-  font-size: 0.8rem !important;
-  border-radius: var(--radius-sm) !important;
-  font-family: var(--font-main) !important;
-}
-
-/* --------------------------------------------------------------------------
-   16. TITOLI SEZIONE FIELD (es. "Foto del progetto", "Tag generali")
-   -------------------------------------------------------------------------- */
-#nc-root [class*="ListControl"] > [class*="ListControlLabel"],
-#nc-root [class*="ListControl"] > label {
-  font-size: 0.78rem !important;
-  font-weight: 700 !important;
-  letter-spacing: .07em !important;
-  text-transform: uppercase !important;
-  color: var(--text-muted) !important;
-  margin-bottom: 6px !important;
-  display: block;
-}
-
-/* --------------------------------------------------------------------------
-   17. SEPARATORE SEZIONI NELLA CATEGORIA APERTA
-   -------------------------------------------------------------------------- */
-#nc-root [class*="ListControl"]:first-of-type > div > [class*="ListItem"] > [class*="ObjectControl"],
-#nc-root [class*="ListControl"]:first-of-type > div > [class*="StyledListItem"] > [class*="ObjectControl"] {
-  padding: 18px 20px !important;
-  display: flex !important;
-  flex-direction: column !important;
-  gap: 14px !important;
-}
-
-/* Campi info categoria in grid orizzontale */
-#nc-root [class*="ListControl"]:first-of-type > div > [class*="ListItem"] > [class*="ObjectControl"] > [class*="StringControl"],
-#nc-root [class*="ListControl"]:first-of-type > div > [class*="StyledListItem"] > [class*="ObjectControl"] > [class*="StringControl"] {
-  /* ID e Nome affiancati */
-}
-
-/* --------------------------------------------------------------------------
-   18. GRIGLIA CAMPI CATEGORIA (ID | Nome affiancati, Descrizione a piena larghezza)
-   -------------------------------------------------------------------------- */
-#nc-root [class*="ListControl"]:first-of-type > div > [class*="ListItem"] > [class*="ObjectControl"],
-#nc-root [class*="ListControl"]:first-of-type > div > [class*="StyledListItem"] > [class*="ObjectControl"] {
-  display: grid !important;
-  grid-template-columns: 1fr 2fr !important;
-  grid-template-rows: auto !important;
-  gap: 12px 20px !important;
-  padding: 18px 20px !important;
-  align-items: start !important;
-}
-
-/* ID categoria — colonna 1 */
-#nc-root [class*="ListControl"]:first-of-type > div > [class*="ListItem"] > [class*="ObjectControl"] > div:nth-child(1),
-#nc-root [class*="ListControl"]:first-of-type > div > [class*="StyledListItem"] > [class*="ObjectControl"] > div:nth-child(1) {
-  grid-column: 1 !important;
-  grid-row: 1 !important;
-}
-
-/* Nome categoria — colonna 2 */
-#nc-root [class*="ListControl"]:first-of-type > div > [class*="ListItem"] > [class*="ObjectControl"] > div:nth-child(2),
-#nc-root [class*="ListControl"]:first-of-type > div > [class*="StyledListItem"] > [class*="ObjectControl"] > div:nth-child(2) {
-  grid-column: 2 !important;
-  grid-row: 1 !important;
-}
-
-/* Descrizione — a tutta larghezza */
-#nc-root [class*="ListControl"]:first-of-type > div > [class*="ListItem"] > [class*="ObjectControl"] > div:nth-child(3),
-#nc-root [class*="ListControl"]:first-of-type > div > [class*="StyledListItem"] > [class*="ObjectControl"] > div:nth-child(3) {
-  grid-column: 1 / -1 !important;
-  grid-row: 2 !important;
-}
-
-/* Tag generali — a tutta larghezza */
-#nc-root [class*="ListControl"]:first-of-type > div > [class*="ListItem"] > [class*="ObjectControl"] > div:nth-child(4),
-#nc-root [class*="ListControl"]:first-of-type > div > [class*="StyledListItem"] > [class*="ObjectControl"] > div:nth-child(4) {
-  grid-column: 1 / -1 !important;
-  grid-row: 3 !important;
-}
-
-/* Lista Progetti — a tutta larghezza */
-#nc-root [class*="ListControl"]:first-of-type > div > [class*="ListItem"] > [class*="ObjectControl"] > div:nth-child(5),
-#nc-root [class*="ListControl"]:first-of-type > div > [class*="StyledListItem"] > [class*="ObjectControl"] > div:nth-child(5) {
-  grid-column: 1 / -1 !important;
-  grid-row: 4 !important;
-}
-
-/* --------------------------------------------------------------------------
-   19. BARRA SUPERIORE LISTA (es. "6 categorie" + tasto Aggiungi) — sticky
-   -------------------------------------------------------------------------- */
-#nc-root [class*="ListControl"] > [class*="ListHeader"],
-#nc-root [class*="ListControl"] > div[class*="Header"] {
-  display: flex !important;
-  align-items: center !important;
-  justify-content: space-between !important;
-  background: var(--bg-surface) !important;
-  border: 1px solid var(--border) !important;
-  border-radius: var(--radius-md) !important;
-  padding: 10px 16px !important;
-  margin-bottom: 14px !important;
-  position: sticky !important;
-  top: 0 !important;
-  z-index: 10 !important;
-  box-shadow: var(--shadow-xs) !important;
-}
-
-/* --------------------------------------------------------------------------
-   20. PAGINA DI LOGIN
-   -------------------------------------------------------------------------- */
+/* ---- LOGIN PAGE ---- */
 #nc-root [class*="AuthenticationPage"] {
   min-height: 100vh;
   display: flex;
@@ -862,114 +150,29 @@ body {
   flex-direction: column;
   gap: 24px;
   padding: 40px 20px;
-  background: var(--bg-app);
+  background: var(--bg);
 }
 
 #nc-root [class*="AuthenticationPage"] button {
   background: var(--accent) !important;
   color: #fff !important;
   border: none !important;
-  border-radius: var(--radius-md) !important;
+  border-radius: var(--r-lg) !important;
   padding: 12px 28px !important;
   font-size: 1rem !important;
   font-weight: 700 !important;
-  font-family: var(--font-main) !important;
+  font-family: var(--font) !important;
   cursor: pointer !important;
   transition: background 150ms, transform 150ms;
 }
+
 #nc-root [class*="AuthenticationPage"] button:hover {
   background: var(--accent-h) !important;
   transform: translateY(-2px);
 }
 
-/* --------------------------------------------------------------------------
-   21. SCROLLBAR — sottile e raffinata
-   -------------------------------------------------------------------------- */
-#nc-root ::-webkit-scrollbar        { width: 6px; height: 6px; }
-#nc-root ::-webkit-scrollbar-track  { background: transparent; }
-#nc-root ::-webkit-scrollbar-thumb  { background: var(--border); border-radius: 99px; }
-#nc-root ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
-
-/* --------------------------------------------------------------------------
-   22. TRANSIZIONI GLOBALI
-   -------------------------------------------------------------------------- */
-#nc-root * {
-  transition-property: background-color, border-color, box-shadow, color, opacity, transform;
-  transition-duration: 150ms;
-  transition-timing-function: ease;
-}
-
-/* Preserva transizioni critiche per animazioni CMS */
-#nc-root [class*="TopBarButton"] { transition-duration: 130ms !important; }
-
-/* --------------------------------------------------------------------------
-   23. UTILITY — Aspetto Sezione "Grafica e Sfondo" (widget select compatti)
-   -------------------------------------------------------------------------- */
-#nc-root [class*="SelectControl"] select,
-#nc-root select {
-  appearance: auto;
-  cursor: pointer;
-}
-
-/* Select arrotondati e compatti */
-#nc-root select {
-  padding: 7px 11px !important;
-  font-size: 0.88rem !important;
-  border-radius: var(--radius-sm) !important;
-}
-
-/* --------------------------------------------------------------------------
-   24. TOOLBAR SALVA (bottone pubblica/salva) — ben visibile in alto
-   -------------------------------------------------------------------------- */
-#nc-root [class*="ToolbarContainer"],
-#nc-root [class*="EditorToolbar"] {
-  background: var(--bg-surface) !important;
-  border-bottom: 1px solid var(--border) !important;
-  box-shadow: var(--shadow-xs) !important;
-  padding: 8px 20px !important;
-  display: flex !important;
-  align-items: center !important;
-  gap: 10px !important;
-}
-
-#nc-root [class*="ToolbarContainer"] button,
-#nc-root [class*="EditorToolbar"] button {
-  border-radius: var(--radius-sm) !important;
-  font-family: var(--font-main) !important;
-  font-weight: 700 !important;
-  font-size: 0.88rem !important;
-  padding: 8px 18px !important;
-  transition: all 150ms !important;
-}
-
-/* Pulsante principale Salva/Pubblica */
-#nc-root [class*="ToolbarContainer"] button[class*="default"],
-#nc-root [class*="EditorToolbar"] button[class*="success"],
-#nc-root [class*="ToolbarContainer"] button:first-of-type {
-  background: var(--accent) !important;
-  color: #fff !important;
-  border: none !important;
-}
-#nc-root [class*="ToolbarContainer"] button:first-of-type:hover {
-  background: var(--accent-h) !important;
-  transform: translateY(-1px);
-}
-
-/* --------------------------------------------------------------------------
-   25. RESPONSIVE — Schermo piccolo: colonne → singola
-   -------------------------------------------------------------------------- */
-@media (max-width: 860px) {
-  #nc-root [class*="ListItem"] [class*="ListItem"] > [class*="ObjectControl"],
-  #nc-root [class*="StyledListItem"] [class*="StyledListItem"] > [class*="ObjectControl"] {
-    grid-template-columns: 1fr !important;
-  }
-  #nc-root [class*="ListItem"] [class*="ListItem"] > [class*="ObjectControl"] > [class*="ListControl"],
-  #nc-root [class*="StyledListItem"] [class*="StyledListItem"] > [class*="ObjectControl"] > [class*="ListControl"] {
-    grid-column: 1 !important;
-    grid-row: auto !important;
-  }
-  #nc-root [class*="ListControl"]:first-of-type > div > [class*="ListItem"] > [class*="ObjectControl"],
-  #nc-root [class*="ListControl"]:first-of-type > div > [class*="StyledListItem"] > [class*="ObjectControl"] {
-    grid-template-columns: 1fr !important;
-  }
-}
+/* ---- SCROLL BAR ---- */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: var(--muted); }
