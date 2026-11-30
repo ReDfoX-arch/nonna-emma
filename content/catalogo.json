@@ -252,11 +252,31 @@
           "descrizione": "Fuoriporta nascita con tema personalizzabile. ",
           "immagini": [
             {
+              "percorso": "images/uploads/cucito-marta.jpeg",
+              "tag": [
+                "Baby",
+                "Cucito a mano"
+              ]
+            },
+            {
               "percorso": "images/uploads/cucito-luna.jpeg",
               "tag": [
                 "Baby",
-                "Cucito a mano",
-                "Sartoria"
+                "Cucito a mano"
+              ]
+            },
+            {
+              "percorso": "images/uploads/cucito-augusto.jpeg",
+              "tag": [
+                "Baby",
+                "Cucito a mano"
+              ]
+            },
+            {
+              "percorso": "images/uploads/cucito-luna_blu.jpeg",
+              "tag": [
+                "Baby",
+                "Cucito a mano"
               ]
             }
           ],
@@ -476,7 +496,7 @@
               "tag": [
                 "Bomboniere"
               ],
-              "percorso": "images/uploads/placeholder.png"
+              "percorso": "images/uploads/feltro-coccinelle.jpeg"
             }
           ],
           "prezzo": "A partire da 6"
