@@ -1,6 +1,7 @@
 /* ==========================================================================
-   NONNA EMMA — Admin Base Styles v10
-   Nota: i CSS principali per lista/tag/foto sono iniettati da admin-ui.js
+   NONNA EMMA — Admin Base Styles v11
+   I CSS per lista/colori/tag sono iniettati da admin-ui.js DOPO Decap,
+   quindi vincono la cascata. Qui solo: layout base, header, sidebar, login.
    ========================================================================== */
 
 :root {
@@ -12,12 +13,10 @@
   --accent: #A34E36;
   --accent-h: #862F18;
   --accent-lt: #FBF0EB;
-  --text-h: #1A130F;
   --text: #3D2E27;
+  --text-h: #1A130F;
   --muted: #7A6560;
   --border: #DDD4CC;
-  --danger: #C0392B;
-  --danger-lt: #FDEDEC;
   --r: 8px;
   --r-lg: 14px;
 }
@@ -41,25 +40,14 @@ body {
   box-shadow: 0 1px 6px rgba(0,0,0,0.06) !important;
   min-height: 52px;
 }
-
 #nc-root [class*="AppHeader"] [class*="CustomIconWrapper"] {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 4px 10px;
-  border: 0;
-  background: transparent;
-  box-shadow: none;
-  width: auto;
-  height: 44px;
+  display: flex; align-items: center; gap: 10px;
+  padding: 4px 10px; border: 0; background: transparent;
+  box-shadow: none; width: auto; height: 46px;
 }
-
 #nc-root [class*="AppHeader"] [class*="CustomIconWrapper"] img {
-  width: 32px;
-  height: 32px;
-  object-fit: contain;
+  width: 32px; height: 32px; object-fit: contain;
 }
-
 #nc-root [class*="AppHeader"] [class*="CustomIconWrapper"]::after {
   content: "Nonna Emma";
   font-family: var(--font-brand);
@@ -73,25 +61,17 @@ body {
   background: #FDFAF6 !important;
   border-right: 1px solid var(--border) !important;
 }
-
 #nc-root [class*="Sidebar"] a {
-  font-weight: 600;
-  font-size: 0.88rem;
-  color: var(--text);
-  border-radius: var(--r);
-  margin: 3px 8px;
-  padding: 8px 14px;
-  display: block;
-  transition: background 130ms, color 130ms;
+  font-weight: 600; font-size: 0.88rem; color: var(--text);
+  border-radius: var(--r); margin: 3px 8px; padding: 8px 14px;
+  display: block; transition: background 130ms, color 130ms;
   text-decoration: none;
 }
-
 #nc-root [class*="Sidebar"] a:hover {
-  background: var(--accent-lt);
-  color: var(--accent);
+  background: var(--accent-lt); color: var(--accent);
 }
 
-/* ---- PANNELLO EDITING ---- */
+/* ---- PANNELLO EDITING — spazio adeguato ---- */
 #nc-root [class*="ControlPane"],
 #nc-root [class*="EditorControlPane"] {
   max-width: 1300px !important;
@@ -99,10 +79,49 @@ body {
   margin: 0 auto !important;
   padding: 20px 24px 50px !important;
 }
-
 #nc-root [class*="CollectionPage"] { max-width: 100% !important; }
 
-/* ---- TOOLBAR SALVA ---- */
+/* ---- INPUT / TEXTAREA ---- */
+#nc-root input:not([type="checkbox"]):not([type="radio"]),
+#nc-root textarea,
+#nc-root select {
+  border: 1.5px solid var(--border) !important;
+  border-radius: var(--r) !important;
+  padding: 7px 11px !important;
+  font-size: 0.88rem !important;
+  font-family: var(--font) !important;
+  background: var(--surface) !important;
+  color: var(--text-h) !important;
+  transition: border-color 150ms, box-shadow 150ms !important;
+}
+#nc-root input:focus,
+#nc-root textarea:focus,
+#nc-root select:focus {
+  border-color: var(--accent) !important;
+  outline: none !important;
+  box-shadow: 0 0 0 3px rgba(163,78,54,0.14) !important;
+}
+#nc-root textarea { min-height: 72px !important; resize: vertical !important; }
+
+/* ---- LABEL ---- */
+#nc-root label,
+#nc-root [class*="FieldLabel"] {
+  font-weight: 700 !important;
+  font-size: 0.78rem !important;
+  letter-spacing: .06em !important;
+  text-transform: uppercase !important;
+  color: var(--text-h) !important;
+  margin-bottom: 5px !important;
+  display: block !important;
+}
+#nc-root [class*="FieldHint"] {
+  font-size: 0.72rem !important;
+  color: var(--muted) !important;
+  margin-top: 3px !important;
+  font-weight: 500 !important;
+}
+
+/* ---- TOOLBAR ---- */
 #nc-root [class*="ToolbarContainer"],
 #nc-root [class*="EditorToolbar"] {
   background: var(--surface) !important;
@@ -111,67 +130,24 @@ body {
   padding: 8px 20px !important;
 }
 
-#nc-root [class*="ToolbarContainer"] button,
-#nc-root [class*="EditorToolbar"] button {
-  border-radius: var(--r) !important;
-  font-family: var(--font) !important;
-  font-weight: 700 !important;
-  font-size: 0.88rem !important;
-  padding: 8px 18px !important;
-  transition: all 150ms !important;
-  cursor: pointer !important;
-}
-
-/* ---- IMMAGINI ANTEPRIMA ---- */
-#nc-root [class*="MediaLibrary"] img,
-#nc-root [class*="ImagePreview"] img,
-#nc-root [class*="AssetPreview"] img,
-#nc-root [class*="ImageControl"] img,
-#nc-root img[src^="blob:"],
-#nc-root img[src^="data:image/"],
-#nc-root img[src*="images/uploads/"] {
-  max-width: 100px !important;
-  max-height: 80px !important;
-  width: auto !important;
-  height: auto !important;
-  border-radius: 6px !important;
-  border: 1px solid var(--border) !important;
-  object-fit: cover !important;
-  display: block !important;
-  background: #fff;
-}
-
-/* ---- LOGIN PAGE ---- */
+/* ---- LOGIN ---- */
 #nc-root [class*="AuthenticationPage"] {
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-direction: column;
-  gap: 24px;
-  padding: 40px 20px;
-  background: var(--bg);
+  min-height: 100vh; display: flex; align-items: center;
+  justify-content: center; flex-direction: column;
+  gap: 24px; padding: 40px 20px; background: var(--bg);
 }
-
 #nc-root [class*="AuthenticationPage"] button {
-  background: var(--accent) !important;
-  color: #fff !important;
-  border: none !important;
-  border-radius: var(--r-lg) !important;
-  padding: 12px 28px !important;
-  font-size: 1rem !important;
-  font-weight: 700 !important;
-  font-family: var(--font) !important;
-  cursor: pointer !important;
-  transition: background 150ms, transform 150ms;
+  background: var(--accent) !important; color: #fff !important;
+  border: none !important; border-radius: var(--r-lg) !important;
+  padding: 12px 28px !important; font-size: 1rem !important;
+  font-weight: 700 !important; font-family: var(--font) !important;
+  cursor: pointer !important; transition: background 150ms, transform 150ms;
 }
-
 #nc-root [class*="AuthenticationPage"] button:hover {
-  background: var(--accent-h) !important;
-  transform: translateY(-2px);
+  background: var(--accent-h) !important; transform: translateY(-2px);
 }
 
-/* ---- SCROLL BAR ---- */
+/* ---- SCROLLBAR ---- */
 ::-webkit-scrollbar { width: 5px; height: 5px; }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 99px; }
