@@ -288,7 +288,7 @@
           "descrizione": "Giostrine da appendere sulla culla, pannolenci con imbottitura di cotone, cucite a mano.",
           "immagini": [
             {
-              "percorso": "images/uploads/placeholder.png",
+              "percorso": "images/uploads/cucito-giostra.jpeg",
               "tag": [
                 "Baby",
                 "Cucito a mano",
@@ -497,6 +497,12 @@
                 "Bomboniere"
               ],
               "percorso": "images/uploads/feltro-coccinelle.jpeg"
+            },
+            {
+              "percorso": "images/uploads/feltro-cocci.jpeg",
+              "tag": [
+                "Bomboniere"
+              ]
             }
           ],
           "prezzo": "A partire da 6"
