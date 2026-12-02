@@ -138,13 +138,18 @@ const classificaLivelli = () => {
             sib = sib.previousElementSibling;
         }
 
-        const hasImg = !!el.querySelector('[class*="ImageControl"], [class*="FileControl"], [class*="ImagePreview"]');
         const hasSubList = !!el.querySelector('[class*="ListControl"]');
 
         let level = "tag";
-        if (depth === 0) level = "cat";
-        else if (hasImg) level = "photo";
-        else if (depth === 1 && hasSubList) level = "proj";
+        if (depth === 0) {
+            level = "cat";
+        } else if (depth === 1) {
+            level = hasSubList ? "proj" : "tag";
+        } else if (depth === 2) {
+            level = "photo";
+        } else {
+            level = "tag";
+        }
 
         el.dataset.weLevel = level;
         el.dataset.weIdx = String(idx % 6);

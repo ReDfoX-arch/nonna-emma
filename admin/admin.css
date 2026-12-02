@@ -252,6 +252,8 @@ body {
    ========================================================================== */
 
 #nc-root [data-we-level="cat"] {
+    display: block !important;
+    width: 100% !important;
     border-radius: var(--we-radius-card) !important;
     margin-bottom: 22px !important;
     padding: 0 !important;
@@ -314,6 +316,8 @@ body {
    ========================================================================== */
 
 #nc-root [data-we-level="proj"] {
+    display: block !important;
+    width: 100% !important;
     border-radius: var(--we-radius) !important;
     margin: 10px 0 !important;
     padding: 0 !important;
@@ -452,11 +456,11 @@ body {
     border: none !important;
     background: transparent !important;
     padding: 2px 4px !important;
-    font-size: 0.84rem !important;
+    font-size: 0.85rem !important;
     font-weight: 600 !important;
     color: #1E40AF !important;
-    width: 95px !important;
-    min-width: 60px !important;
+    width: 115px !important;
+    min-width: 75px !important;
     box-shadow: none !important;
 }
 
