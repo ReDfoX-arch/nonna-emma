@@ -251,9 +251,7 @@ body {
    5. LIVELLO 1: CATEGORIE (COLORI DIVERSI PER CIASCUNA CATEGORIA)
    ========================================================================== */
 
-/* Stile base di ciascuna card categoria */
-#nc-root [class*="ListControl"]:first-of-type > div > [class*="ListItem"],
-#nc-root [class*="ListControl"]:first-of-type > div > [class*="StyledListItem"] {
+#nc-root [data-we-level="cat"] {
     border-radius: var(--we-radius-card) !important;
     margin-bottom: 22px !important;
     padding: 0 !important;
@@ -262,144 +260,60 @@ body {
     transition: transform 160ms ease, box-shadow 160ms ease !important;
 }
 
-#nc-root [class*="ListControl"]:first-of-type > div > [class*="ListItem"]:hover,
-#nc-root [class*="ListControl"]:first-of-type > div > [class*="StyledListItem"]:hover {
+#nc-root [data-we-level="cat"]:hover {
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08) !important;
 }
 
-/* TopBar barra categoria */
-#nc-root [class*="ListControl"]:first-of-type > div > [class*="ListItem"] > [class*="TopBar"],
-#nc-root [class*="ListControl"]:first-of-type > div > [class*="StyledListItem"] > [class*="StyledListItemTopBar"] {
+#nc-root [data-we-level="cat"] > [class*="TopBar"],
+#nc-root [data-we-level="cat"] > [class*="StyledListItemTopBar"] {
     min-height: 48px !important;
     padding: 6px 16px !important;
     font-size: 1.05rem !important;
     font-weight: 700 !important;
 }
 
-/* Testo dell'etichetta chiusa categoria */
-#nc-root [class*="ListControl"]:first-of-type > div > [class*="ListItem"] [class*="NestedObjectLabel"],
-#nc-root [class*="ListControl"]:first-of-type > div > [class*="StyledListItem"] [class*="NestedObjectLabel"] {
+#nc-root [data-we-level="cat"] > [class*="NestedObjectLabel"] {
     padding: 12px 18px !important;
     font-weight: 700 !important;
     font-size: 1.02rem !important;
 }
 
 /* --- COLORI SPECIFICI PER LE 6 CATEGORIE --- */
+#nc-root [data-we-level="cat"][data-we-idx="0"] { background: #FFFBF9 !important; border: 2px solid #D4895E !important; }
+#nc-root [data-we-level="cat"][data-we-idx="0"] > [class*="TopBar"],
+#nc-root [data-we-level="cat"][data-we-idx="0"] > [class*="StyledListItemTopBar"] { background: #F8ECE4 !important; border-bottom: 2px solid #E4AC8C !important; color: #8C3E18 !important; }
+#nc-root [data-we-level="cat"][data-we-idx="0"] > [class*="NestedObjectLabel"] { color: #8C3E18 !important; background: #FDF3ED !important; }
 
-/* Categoria 1: Terracotta Caldo (Lavori a Maglia) */
-#nc-root [class*="ListControl"]:first-of-type > div > [class*="ListItem"]:nth-child(1),
-#nc-root [class*="ListControl"]:first-of-type > div > [class*="StyledListItem"]:nth-child(1) {
-    background: #FFFBF9 !important;
-    border: 2px solid #D4895E !important;
-}
-#nc-root [class*="ListControl"]:first-of-type > div > [class*="ListItem"]:nth-child(1) > [class*="TopBar"],
-#nc-root [class*="ListControl"]:first-of-type > div > [class*="StyledListItem"]:nth-child(1) > [class*="StyledListItemTopBar"] {
-    background: #F8ECE4 !important;
-    border-bottom: 2px solid #E4AC8C !important;
-    color: #8C3E18 !important;
-}
-#nc-root [class*="ListControl"]:first-of-type > div > [class*="ListItem"]:nth-child(1) [class*="NestedObjectLabel"],
-#nc-root [class*="ListControl"]:first-of-type > div > [class*="StyledListItem"]:nth-child(1) [class*="NestedObjectLabel"] {
-    color: #8C3E18 !important;
-    background: #FDF3ED !important;
-}
+#nc-root [data-we-level="cat"][data-we-idx="1"] { background: #F9FCF9 !important; border: 2px solid #6EAA75 !important; }
+#nc-root [data-we-level="cat"][data-we-idx="1"] > [class*="TopBar"],
+#nc-root [data-we-level="cat"][data-we-idx="1"] > [class*="StyledListItemTopBar"] { background: #EAF3EC !important; border-bottom: 2px solid #99C79E !important; color: #215928 !important; }
+#nc-root [data-we-level="cat"][data-we-idx="1"] > [class*="NestedObjectLabel"] { color: #215928 !important; background: #F2F8F3 !important; }
 
-/* Categoria 2: Verde Salvia (Ricami Decorativi) */
-#nc-root [class*="ListControl"]:first-of-type > div > [class*="ListItem"]:nth-child(2),
-#nc-root [class*="ListControl"]:first-of-type > div > [class*="StyledListItem"]:nth-child(2) {
-    background: #F9FCF9 !important;
-    border: 2px solid #6EAA75 !important;
-}
-#nc-root [class*="ListControl"]:first-of-type > div > [class*="ListItem"]:nth-child(2) > [class*="TopBar"],
-#nc-root [class*="ListControl"]:first-of-type > div > [class*="StyledListItem"]:nth-child(2) > [class*="StyledListItemTopBar"] {
-    background: #EAF3EC !important;
-    border-bottom: 2px solid #99C79E !important;
-    color: #215928 !important;
-}
-#nc-root [class*="ListControl"]:first-of-type > div > [class*="ListItem"]:nth-child(2) [class*="NestedObjectLabel"],
-#nc-root [class*="ListControl"]:first-of-type > div > [class*="StyledListItem"]:nth-child(2) [class*="NestedObjectLabel"] {
-    color: #215928 !important;
-    background: #F2F8F3 !important;
-}
+#nc-root [data-we-level="cat"][data-we-idx="2"] { background: #F9FAFD !important; border: 2px solid #6290C8 !important; }
+#nc-root [data-we-level="cat"][data-we-idx="2"] > [class*="TopBar"],
+#nc-root [data-we-level="cat"][data-we-idx="2"] > [class*="StyledListItemTopBar"] { background: #E8F0F9 !important; border-bottom: 2px solid #95B7DD !important; color: #19487D !important; }
+#nc-root [data-we-level="cat"][data-we-idx="2"] > [class*="NestedObjectLabel"] { color: #19487D !important; background: #EFF5FB !important; }
 
-/* Categoria 3: Blu Fiordaliso (Taglio e Cucito) */
-#nc-root [class*="ListControl"]:first-of-type > div > [class*="ListItem"]:nth-child(3),
-#nc-root [class*="ListControl"]:first-of-type > div > [class*="StyledListItem"]:nth-child(3) {
-    background: #F9FAFD !important;
-    border: 2px solid #6290C8 !important;
-}
-#nc-root [class*="ListControl"]:first-of-type > div > [class*="ListItem"]:nth-child(3) > [class*="TopBar"],
-#nc-root [class*="ListControl"]:first-of-type > div > [class*="StyledListItem"]:nth-child(3) > [class*="StyledListItemTopBar"] {
-    background: #E8F0F9 !important;
-    border-bottom: 2px solid #95B7DD !important;
-    color: #19487D !important;
-}
-#nc-root [class*="ListControl"]:first-of-type > div > [class*="ListItem"]:nth-child(3) [class*="NestedObjectLabel"],
-#nc-root [class*="ListControl"]:first-of-type > div > [class*="StyledListItem"]:nth-child(3) [class*="NestedObjectLabel"] {
-    color: #19487D !important;
-    background: #EFF5FB !important;
-}
+#nc-root [data-we-level="cat"][data-we-idx="3"] { background: #FAF8FD !important; border: 2px solid #9A7AC2 !important; }
+#nc-root [data-we-level="cat"][data-we-idx="3"] > [class*="TopBar"],
+#nc-root [data-we-level="cat"][data-we-idx="3"] > [class*="StyledListItemTopBar"] { background: #F2EDF8 !important; border-bottom: 2px solid #BEA7DC !important; color: #4C2B76 !important; }
+#nc-root [data-we-level="cat"][data-we-idx="3"] > [class*="NestedObjectLabel"] { color: #4C2B76 !important; background: #F6F2FB !important; }
 
-/* Categoria 4: Lavanda / Viola (Punto Croce) */
-#nc-root [class*="ListControl"]:first-of-type > div > [class*="ListItem"]:nth-child(4),
-#nc-root [class*="ListControl"]:first-of-type > div > [class*="StyledListItem"]:nth-child(4) {
-    background: #FAF8FD !important;
-    border: 2px solid #9A7AC2 !important;
-}
-#nc-root [class*="ListControl"]:first-of-type > div > [class*="ListItem"]:nth-child(4) > [class*="TopBar"],
-#nc-root [class*="ListControl"]:first-of-type > div > [class*="StyledListItem"]:nth-child(4) > [class*="StyledListItemTopBar"] {
-    background: #F2EDF8 !important;
-    border-bottom: 2px solid #BEA7DC !important;
-    color: #4C2B76 !important;
-}
-#nc-root [class*="ListControl"]:first-of-type > div > [class*="ListItem"]:nth-child(4) [class*="NestedObjectLabel"],
-#nc-root [class*="ListControl"]:first-of-type > div > [class*="StyledListItem"]:nth-child(4) [class*="NestedObjectLabel"] {
-    color: #4C2B76 !important;
-    background: #F6F2FB !important;
-}
+#nc-root [data-we-level="cat"][data-we-idx="4"] { background: #FDFCF7 !important; border: 2px solid #C8A33E !important; }
+#nc-root [data-we-level="cat"][data-we-idx="4"] > [class*="TopBar"],
+#nc-root [data-we-level="cat"][data-we-idx="4"] > [class*="StyledListItemTopBar"] { background: #F8F3E4 !important; border-bottom: 2px solid #DEC57E !important; color: #6C5209 !important; }
+#nc-root [data-we-level="cat"][data-we-idx="4"] > [class*="NestedObjectLabel"] { color: #6C5209 !important; background: #FAF6EB !important; }
 
-/* Categoria 5: Ocra Dorata / Ambra (Creazioni in Feltro) */
-#nc-root [class*="ListControl"]:first-of-type > div > [class*="ListItem"]:nth-child(5),
-#nc-root [class*="ListControl"]:first-of-type > div > [class*="StyledListItem"]:nth-child(5) {
-    background: #FDFCF7 !important;
-    border: 2px solid #C8A33E !important;
-}
-#nc-root [class*="ListControl"]:first-of-type > div > [class*="ListItem"]:nth-child(5) > [class*="TopBar"],
-#nc-root [class*="ListControl"]:first-of-type > div > [class*="StyledListItem"]:nth-child(5) > [class*="StyledListItemTopBar"] {
-    background: #F8F3E4 !important;
-    border-bottom: 2px solid #DEC57E !important;
-    color: #6C5209 !important;
-}
-#nc-root [class*="ListControl"]:first-of-type > div > [class*="ListItem"]:nth-child(5) [class*="NestedObjectLabel"],
-#nc-root [class*="ListControl"]:first-of-type > div > [class*="StyledListItem"]:nth-child(5) [class*="NestedObjectLabel"] {
-    color: #6C5209 !important;
-    background: #FAF6EB !important;
-}
-
-/* Categoria 6: Rosa Corallo / Ciliegio (Gioielli) */
-#nc-root [class*="ListControl"]:first-of-type > div > [class*="ListItem"]:nth-child(6),
-#nc-root [class*="ListControl"]:first-of-type > div > [class*="StyledListItem"]:nth-child(6) {
-    background: #FCF8F9 !important;
-    border: 2px solid #C86985 !important;
-}
-#nc-root [class*="ListControl"]:first-of-type > div > [class*="ListItem"]:nth-child(6) > [class*="TopBar"],
-#nc-root [class*="ListControl"]:first-of-type > div > [class*="StyledListItem"]:nth-child(6) > [class*="StyledListItemTopBar"] {
-    background: #F9EBEF !important;
-    border-bottom: 2px solid #DE9BB0 !important;
-    color: #7A243F !important;
-}
-#nc-root [class*="ListControl"]:first-of-type > div > [class*="ListItem"]:nth-child(6) [class*="NestedObjectLabel"],
-#nc-root [class*="ListControl"]:first-of-type > div > [class*="StyledListItem"]:nth-child(6) [class*="NestedObjectLabel"] {
-    color: #7A243F !important;
-    background: #FAF1F4 !important;
-}
+#nc-root [data-we-level="cat"][data-we-idx="5"] { background: #FCF8F9 !important; border: 2px solid #C86985 !important; }
+#nc-root [data-we-level="cat"][data-we-idx="5"] > [class*="TopBar"],
+#nc-root [data-we-level="cat"][data-we-idx="5"] > [class*="StyledListItemTopBar"] { background: #F9EBEF !important; border-bottom: 2px solid #DE9BB0 !important; color: #7A243F !important; }
+#nc-root [data-we-level="cat"][data-we-idx="5"] > [class*="NestedObjectLabel"] { color: #7A243F !important; background: #FAF1F4 !important; }
 
 /* ==========================================================================
    6. LIVELLO 2: SINGOLI PROGETTI (DIVERSIFICATI PER COLORE E PIÙ COMPATTI)
    ========================================================================== */
 
-#nc-root [class*="ListItem"] [class*="ListItem"],
-#nc-root [class*="StyledListItem"] [class*="StyledListItem"] {
+#nc-root [data-we-level="proj"] {
     border-radius: var(--we-radius) !important;
     margin: 10px 0 !important;
     padding: 0 !important;
@@ -407,65 +321,36 @@ body {
     box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04) !important;
 }
 
-/* TopBar del progetto */
-#nc-root [class*="ListItem"] [class*="ListItem"] > [class*="TopBar"],
-#nc-root [class*="StyledListItem"] [class*="StyledListItem"] > [class*="StyledListItemTopBar"] {
+#nc-root [data-we-level="proj"] > [class*="TopBar"],
+#nc-root [data-we-level="proj"] > [class*="StyledListItemTopBar"] {
     min-height: 40px !important;
     padding: 4px 12px !important;
     font-size: 0.94rem !important;
     font-weight: 700 !important;
 }
 
-/* Etichetta riassunto progetto quando chiuso */
-#nc-root [class*="ListItem"] [class*="ListItem"] [class*="NestedObjectLabel"],
-#nc-root [class*="StyledListItem"] [class*="StyledListItem"] [class*="NestedObjectLabel"] {
+#nc-root [data-we-level="proj"] > [class*="NestedObjectLabel"] {
     padding: 8px 14px !important;
     font-weight: 600 !important;
     font-size: 0.92rem !important;
 }
 
-/* Differenziazione dei singoli progetti interni con colori alternati */
-#nc-root [class*="ListItem"] [class*="ListItem"]:nth-child(odd),
-#nc-root [class*="StyledListItem"] [class*="StyledListItem"]:nth-child(odd) {
-    background: #FCFDFB !important;
-    border: 1.5px solid #A4C6A4 !important;
-}
-#nc-root [class*="ListItem"] [class*="ListItem"]:nth-child(odd) > [class*="TopBar"],
-#nc-root [class*="StyledListItem"] [class*="StyledListItem"]:nth-child(odd) > [class*="StyledListItemTopBar"] {
-    background: #EDF5ED !important;
-    border-bottom: 1px solid #BEDABE !important;
-    color: #2D582D !important;
-}
-#nc-root [class*="ListItem"] [class*="ListItem"]:nth-child(odd) [class*="NestedObjectLabel"],
-#nc-root [class*="StyledListItem"] [class*="StyledListItem"]:nth-child(odd) [class*="NestedObjectLabel"] {
-    background: #F4F8F4 !important;
-    color: #2D582D !important;
-}
+#nc-root [data-we-level="proj"][data-we-parity="odd"] { background: #FCFDFB !important; border: 1.5px solid #A4C6A4 !important; }
+#nc-root [data-we-level="proj"][data-we-parity="odd"] > [class*="TopBar"],
+#nc-root [data-we-level="proj"][data-we-parity="odd"] > [class*="StyledListItemTopBar"] { background: #EDF5ED !important; border-bottom: 1px solid #BEDABE !important; color: #2D582D !important; }
+#nc-root [data-we-level="proj"][data-we-parity="odd"] > [class*="NestedObjectLabel"] { background: #F4F8F4 !important; color: #2D582D !important; }
 
-#nc-root [class*="ListItem"] [class*="ListItem"]:nth-child(even),
-#nc-root [class*="StyledListItem"] [class*="StyledListItem"]:nth-child(even) {
-    background: #FBFBFE !important;
-    border: 1.5px solid #A8BEE4 !important;
-}
-#nc-root [class*="ListItem"] [class*="ListItem"]:nth-child(even) > [class*="TopBar"],
-#nc-root [class*="StyledListItem"] [class*="StyledListItem"]:nth-child(even) > [class*="StyledListItemTopBar"] {
-    background: #EEF3FA !important;
-    border-bottom: 1px solid #BFD2EE !important;
-    color: #234875 !important;
-}
-#nc-root [class*="ListItem"] [class*="ListItem"]:nth-child(even) [class*="NestedObjectLabel"],
-#nc-root [class*="StyledListItem"] [class*="StyledListItem"]:nth-child(even) [class*="NestedObjectLabel"] {
-    background: #F4F7FB !important;
-    color: #234875 !important;
-}
+#nc-root [data-we-level="proj"][data-we-parity="even"] { background: #FBFBFE !important; border: 1.5px solid #A8BEE4 !important; }
+#nc-root [data-we-level="proj"][data-we-parity="even"] > [class*="TopBar"],
+#nc-root [data-we-level="proj"][data-we-parity="even"] > [class*="StyledListItemTopBar"] { background: #EEF3FA !important; border-bottom: 1px solid #BFD2EE !important; color: #234875 !important; }
+#nc-root [data-we-level="proj"][data-we-parity="even"] > [class*="NestedObjectLabel"] { background: #F4F7FB !important; color: #234875 !important; }
 
 /* ==========================================================================
    7. LIVELLO 3: FOTO E TAG DEL PROGETTO (COMPATTI, NESSUNO SPAZIO SPRECATO)
    ========================================================================== */
 
 /* Card della singola foto */
-#nc-root [class*="ListItem"] [class*="ListItem"] [class*="ListItem"],
-#nc-root [class*="StyledListItem"] [class*="StyledListItem"] [class*="StyledListItem"] {
+#nc-root [data-we-level="photo"] {
     background: #FFFFFF !important;
     border: 1px solid var(--we-border) !important;
     border-radius: var(--we-radius) !important;
@@ -476,8 +361,8 @@ body {
 }
 
 /* Barra superiore della foto (compatta) */
-#nc-root [class*="ListItem"] [class*="ListItem"] [class*="ListItem"] > [class*="TopBar"],
-#nc-root [class*="StyledListItem"] [class*="StyledListItem"] [class*="StyledListItem"] > [class*="StyledListItemTopBar"] {
+#nc-root [data-we-level="photo"] > [class*="TopBar"],
+#nc-root [data-we-level="photo"] > [class*="StyledListItemTopBar"] {
     background: #F5F1EB !important;
     border-bottom: 1px solid var(--we-border) !important;
     min-height: 32px !important;
@@ -487,8 +372,7 @@ body {
 }
 
 /* Layout interno del form della foto: compatto con anteprima a sinistra e tag a destra */
-#nc-root [class*="ListItem"] [class*="ListItem"] [class*="ListItem"] > [class*="ObjectControl"],
-#nc-root [class*="StyledListItem"] [class*="StyledListItem"] [class*="StyledListItem"] > [class*="ObjectControl"] {
+#nc-root [data-we-level="photo"] > [class*="ObjectControl"] {
     padding: 12px 14px !important;
     display: grid !important;
     grid-template-columns: 180px 1fr !important;
@@ -497,25 +381,22 @@ body {
 }
 
 /* Colonna foto (caricamento e anteprima) */
-#nc-root [class*="ListItem"] [class*="ListItem"] [class*="ListItem"] [class*="ImageControl"],
-#nc-root [class*="StyledListItem"] [class*="StyledListItem"] [class*="StyledListItem"] [class*="ImageControl"],
-#nc-root [class*="ListItem"] [class*="ListItem"] [class*="ListItem"] [class*="FileControl"],
-#nc-root [class*="StyledListItem"] [class*="StyledListItem"] [class*="StyledListItem"] [class*="FileControl"] {
+#nc-root [data-we-level="photo"] [class*="ImageControl"],
+#nc-root [data-we-level="photo"] [class*="FileControl"] {
     grid-column: 1 !important;
     margin: 0 !important;
     padding: 0 !important;
 }
 
 /* Colonna tag della foto */
-#nc-root [class*="ListItem"] [class*="ListItem"] [class*="ListItem"] [class*="ListControl"],
-#nc-root [class*="StyledListItem"] [class*="StyledListItem"] [class*="StyledListItem"] [class*="ListControl"] {
+#nc-root [data-we-level="photo"] [class*="ListControl"] {
     grid-column: 2 !important;
     margin: 0 !important;
     padding: 0 !important;
 }
 
 /* LIVELLO 4: I singoli tag delle foto (compatti a pillola inline, zero spazio sprecato) */
-#nc-root [class*="ListItem"] [class*="ListItem"] [class*="ListItem"] [class*="ListControl"] > div {
+#nc-root [data-we-level="photo"] [class*="ListControl"] > div {
     display: flex !important;
     flex-wrap: wrap !important;
     gap: 6px !important;
@@ -523,8 +404,7 @@ body {
     padding: 4px 0 !important;
 }
 
-#nc-root [class*="ListItem"] [class*="ListItem"] [class*="ListItem"] [class*="ListItem"],
-#nc-root [class*="StyledListItem"] [class*="StyledListItem"] [class*="StyledListItem"] [class*="StyledListItem"] {
+#nc-root [data-we-level="tag"] {
     display: inline-flex !important;
     flex-direction: row-reverse !important;
     align-items: center !important;
@@ -539,8 +419,8 @@ body {
     box-shadow: none !important;
 }
 
-#nc-root [class*="ListItem"] [class*="ListItem"] [class*="ListItem"] [class*="ListItem"] > [class*="TopBar"],
-#nc-root [class*="StyledListItem"] [class*="StyledListItem"] [class*="StyledListItem"] [class*="StyledListItem"] > [class*="StyledListItemTopBar"] {
+#nc-root [data-we-level="tag"] > [class*="TopBar"],
+#nc-root [data-we-level="tag"] > [class*="StyledListItemTopBar"] {
     background: transparent !important;
     border: none !important;
     min-height: 22px !important;
@@ -549,13 +429,13 @@ body {
     margin: 0 !important;
 }
 
-#nc-root [class*="ListItem"] [class*="ListItem"] [class*="ListItem"] [class*="ListItem"] > [class*="TopBar"] > [class*="TopBarButton"]:first-child,
-#nc-root [class*="StyledListItem"] [class*="StyledListItem"] [class*="StyledListItem"] [class*="StyledListItem"] > [class*="StyledListItemTopBar"] > [class*="TopBarButton"]:first-child {
+#nc-root [data-we-level="tag"] > [class*="TopBar"] > [class*="TopBarButton"]:first-child,
+#nc-root [data-we-level="tag"] > [class*="StyledListItemTopBar"] > [class*="StyledListItemTopBar"] > [class*="TopBarButton"]:first-child {
     display: none !important;
 }
 
-#nc-root [class*="ListItem"] [class*="ListItem"] [class*="ListItem"] [class*="ListItem"] > [class*="TopBar"] > [class*="TopBarButton"]:last-child,
-#nc-root [class*="StyledListItem"] [class*="StyledListItem"] [class*="StyledListItem"] [class*="StyledListItem"] > [class*="StyledListItemTopBar"] > [class*="TopBarButton"]:last-child {
+#nc-root [data-we-level="tag"] > [class*="TopBar"] > [class*="TopBarButton"]:last-child,
+#nc-root [data-we-level="tag"] > [class*="StyledListItemTopBar"] > [class*="TopBarButton"]:last-child {
     width: 18px !important;
     height: 18px !important;
     min-width: 18px !important;
@@ -563,15 +443,12 @@ body {
     margin: 0 !important;
 }
 
-#nc-root [class*="ListItem"] [class*="ListItem"] [class*="ListItem"] [class*="ListItem"] label,
-#nc-root [class*="StyledListItem"] [class*="StyledListItem"] [class*="StyledListItem"] [class*="StyledListItem"] label,
-#nc-root [class*="ListItem"] [class*="ListItem"] [class*="ListItem"] [class*="ListItem"] [class*="FieldHint"],
-#nc-root [class*="StyledListItem"] [class*="StyledListItem"] [class*="StyledListItem"] [class*="StyledListItem"] [class*="FieldHint"] {
+#nc-root [data-we-level="tag"] label,
+#nc-root [data-we-level="tag"] [class*="FieldHint"] {
     display: none !important;
 }
 
-#nc-root [class*="ListItem"] [class*="ListItem"] [class*="ListItem"] [class*="ListItem"] input,
-#nc-root [class*="StyledListItem"] [class*="StyledListItem"] [class*="StyledListItem"] [class*="StyledListItem"] input {
+#nc-root [data-we-level="tag"] input {
     border: none !important;
     background: transparent !important;
     padding: 2px 4px !important;

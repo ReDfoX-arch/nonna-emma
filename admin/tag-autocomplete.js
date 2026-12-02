@@ -114,13 +114,49 @@ const attivaClickSuBarra = () => {
 inizializzaSuggerimentiTag();
 attivaClickSuBarra();
 
+/* Classifica i livelli di Decap CMS senza toccare il DOM React */
+const classificaLivelli = () => {
+    const items = document.querySelectorAll('#nc-root [class*="ListItem"], #nc-root [class*="StyledListItem"]');
+    items.forEach((el) => {
+        // Conta quanti antenati ListItem ha
+        let depth = 0;
+        let cur = el.parentElement;
+        while (cur && cur.id !== "nc-root") {
+            if (cur.className && typeof cur.className === "string" && (cur.className.includes("ListItem") || cur.className.includes("StyledListItem"))) {
+                depth++;
+            }
+            cur = cur.parentElement;
+        }
+
+        // Calcola indice tra fratelli ListItem
+        let idx = 0;
+        let sib = el.previousElementSibling;
+        while (sib) {
+            if (sib.className && typeof sib.className === "string" && (sib.className.includes("ListItem") || sib.className.includes("StyledListItem"))) {
+                idx++;
+            }
+            sib = sib.previousElementSibling;
+        }
+
+        const hasImg = !!el.querySelector('[class*="ImageControl"], [class*="FileControl"], [class*="ImagePreview"]');
+        const hasSubList = !!el.querySelector('[class*="ListControl"]');
+
+        let level = "tag";
+        if (depth === 0) level = "cat";
+        else if (hasImg) level = "photo";
+        else if (depth === 1 && hasSubList) level = "proj";
+
+        el.dataset.weLevel = level;
+        el.dataset.weIdx = String(idx % 6);
+        el.dataset.weParity = idx % 2 === 0 ? "even" : "odd";
+    });
+};
+
 /* Menu laterale collassabile per navigare tra le categorie (sparisce fuori dal catalogo) */
 const inizializzaMenuCategorie = () => {
     const aggiornaMenu = () => {
-        const listControl = document.querySelector('#nc-root [class*="ListControl"]:first-of-type');
-        const categorie = listControl
-            ? [...listControl.querySelectorAll(':scope > div > [class*="ListItem"], :scope > div > [class*="StyledListItem"]')]
-            : [];
+        classificaLivelli();
+        const categorie = [...document.querySelectorAll('#nc-root [data-we-level="cat"]')];
 
         let menu = document.getElementById("we-cat-menu");
 
