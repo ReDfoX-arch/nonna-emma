@@ -375,11 +375,11 @@ body {
     color: var(--we-text-secondary) !important;
 }
 
-/* Layout interno del form della foto: compatto con anteprima a sinistra e tag a destra */
+/* Layout interno del form della foto: compatto e adattivo (anteprima a sx, tag a dx) */
 #nc-root [data-we-level="photo"] > [class*="ObjectControl"] {
-    padding: 12px 14px !important;
+    padding: 12px 16px !important;
     display: grid !important;
-    grid-template-columns: 180px 1fr !important;
+    grid-template-columns: minmax(140px, 190px) minmax(0, 1fr) !important;
     gap: 16px !important;
     align-items: start !important;
 }
@@ -397,54 +397,82 @@ body {
     grid-column: 2 !important;
     margin: 0 !important;
     padding: 0 !important;
+    min-width: 0 !important;
 }
 
-/* LIVELLO 4: I singoli tag delle foto (compatti a pillola inline, zero spazio sprecato) */
+/* LIVELLO 4: I singoli tag delle foto — pillole pastello come sul sito, X visibile al hover */
 #nc-root [data-we-level="photo"] [class*="ListControl"] > div {
     display: flex !important;
     flex-wrap: wrap !important;
     gap: 6px !important;
     align-items: center !important;
-    padding: 4px 0 !important;
+    padding: 6px 0 !important;
 }
 
 #nc-root [data-we-level="tag"] {
     display: inline-flex !important;
     flex-direction: row-reverse !important;
     align-items: center !important;
-    background: #EFF6FF !important;
-    border: 1px solid #BFDBFE !important;
-    border-radius: 20px !important;
+    border-radius: 999px !important;
     margin: 0 !important;
-    padding: 2px 6px 2px 10px !important;
-    gap: 4px !important;
+    padding: 3px 10px !important;
+    gap: 2px !important;
     width: auto !important;
-    max-width: 210px !important;
-    box-shadow: none !important;
+    max-width: 100% !important;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04) !important;
+    transition: transform 120ms ease, box-shadow 120ms ease !important;
 }
+
+#nc-root [data-we-level="tag"]:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08) !important;
+}
+
+/* Colori pastello per i tag (come "Esplora per etichetta" sul sito) */
+#nc-root [data-we-level="tag"][data-we-idx="0"] { background: #FCE8E8 !important; border: 1.5px solid #E8B4B4 !important; color: #7C2D2D !important; }
+#nc-root [data-we-level="tag"][data-we-idx="1"] { background: #FDF0E4 !important; border: 1.5px solid #E8C5A0 !important; color: #7C4A1E !important; }
+#nc-root [data-we-level="tag"][data-we-idx="2"] { background: #FBF6DC !important; border: 1.5px solid #E0D28A !important; color: #665812 !important; }
+#nc-root [data-we-level="tag"][data-we-idx="3"] { background: #E9F5E9 !important; border: 1.5px solid #A8D5A8 !important; color: #245924 !important; }
+#nc-root [data-we-level="tag"][data-we-idx="4"] { background: #E6F2FA !important; border: 1.5px solid #A3CBE8 !important; color: #1E4E75 !important; }
+#nc-root [data-we-level="tag"][data-we-idx="5"] { background: #F2EAFB !important; border: 1.5px solid #C8B0E6 !important; color: #4E2A7A !important; }
 
 #nc-root [data-we-level="tag"] > [class*="TopBar"],
 #nc-root [data-we-level="tag"] > [class*="StyledListItemTopBar"] {
     background: transparent !important;
     border: none !important;
-    min-height: 22px !important;
-    height: 22px !important;
+    min-height: 20px !important;
+    height: 20px !important;
     padding: 0 !important;
     margin: 0 !important;
 }
 
 #nc-root [data-we-level="tag"] > [class*="TopBar"] > [class*="TopBarButton"]:first-child,
-#nc-root [data-we-level="tag"] > [class*="StyledListItemTopBar"] > [class*="StyledListItemTopBar"] > [class*="TopBarButton"]:first-child {
+#nc-root [data-we-level="tag"] > [class*="StyledListItemTopBar"] > [class*="TopBarButton"]:first-child {
     display: none !important;
 }
 
+/* La X per togliere il tag compare solo al passaggio del mouse sulla pillola */
 #nc-root [data-we-level="tag"] > [class*="TopBar"] > [class*="TopBarButton"]:last-child,
 #nc-root [data-we-level="tag"] > [class*="StyledListItemTopBar"] > [class*="TopBarButton"]:last-child {
-    width: 18px !important;
+    width: 0 !important;
+    min-width: 0 !important;
     height: 18px !important;
-    min-width: 18px !important;
     border-radius: 50% !important;
     margin: 0 !important;
+    padding: 0 !important;
+    opacity: 0 !important;
+    overflow: hidden !important;
+    border-width: 0 !important;
+    transition: all 140ms ease !important;
+}
+
+#nc-root [data-we-level="tag"]:hover > [class*="TopBar"] > [class*="TopBarButton"]:last-child,
+#nc-root [data-we-level="tag"]:hover > [class*="StyledListItemTopBar"] > [class*="TopBarButton"]:last-child {
+    width: 18px !important;
+    min-width: 18px !important;
+    margin-left: 4px !important;
+    opacity: 1 !important;
+    border-width: 1px !important;
 }
 
 #nc-root [data-we-level="tag"] label,
@@ -455,12 +483,12 @@ body {
 #nc-root [data-we-level="tag"] input {
     border: none !important;
     background: transparent !important;
-    padding: 2px 4px !important;
-    font-size: 0.85rem !important;
-    font-weight: 600 !important;
-    color: #1E40AF !important;
-    width: 115px !important;
-    min-width: 75px !important;
+    padding: 2px 2px !important;
+    font-size: 0.84rem !important;
+    font-weight: 700 !important;
+    color: inherit !important;
+    width: 90px !important;
+    min-width: 55px !important;
     box-shadow: none !important;
 }
 
