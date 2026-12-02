@@ -1,154 +1,622 @@
 /* ==========================================================================
-   NONNA EMMA — Admin Base Styles v11
-   I CSS per lista/colori/tag sono iniettati da admin-ui.js DOPO Decap,
-   quindi vincono la cascata. Qui solo: layout base, header, sidebar, login.
+   NONNA EMMA — Admin Panel Modern & Professional CSS (v20)
+   Pulito, responsive, compatto, senza conflitti React
    ========================================================================== */
 
 :root {
-  color-scheme: light;
-  --font: "Quicksand", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-brand: "Satisfy", cursive;
-  --bg: #F5F2ED;
-  --surface: #FFFFFF;
-  --accent: #A34E36;
-  --accent-h: #862F18;
-  --accent-lt: #FBF0EB;
-  --text: #3D2E27;
-  --text-h: #1A130F;
-  --muted: #7A6560;
-  --border: #DDD4CC;
-  --r: 8px;
-  --r-lg: 14px;
+    color-scheme: light;
+    font-family: "Quicksand", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: #2D2522;
+    background: #FAF7F2;
+
+    /* Palette Brand */
+    --we-bg-main: #F7F4EF;
+    --we-bg-surface: #FFFFFF;
+    --we-text-primary: #1F1916;
+    --we-text-secondary: #4A3E38;
+    --we-text-muted: #73645C;
+    --we-accent: #A34E36;
+    --we-accent-hover: #863B25;
+    --we-accent-light: #FBEFEA;
+    --we-border: #D8CBC2;
+    --we-danger: #C0392B;
+    --we-danger-hover: #962D22;
+    --we-danger-light: #FDEDEC;
+
+    --we-radius: 8px;
+    --we-radius-card: 12px;
 }
 
-html, body, #nc-root { min-height: 100%; }
+html, body, #nc-root {
+    min-height: 100%;
+}
 
 body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font-family: var(--font);
-  -webkit-font-smoothing: antialiased;
+    margin: 0;
+    background: var(--we-bg-main);
+    color: var(--we-text-primary);
+    font-family: "Quicksand", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
 }
 
-*, *::before, *::after { box-sizing: border-box; }
+/* ==========================================================================
+   1. LAYOUT SPAZIO / CONTAINER PRINCIPALE
+   ========================================================================== */
 
-/* ---- HEADER ---- */
-#nc-root [class*="AppHeader"] {
-  background: var(--surface) !important;
-  border-bottom: 1px solid var(--border) !important;
-  box-shadow: 0 1px 6px rgba(0,0,0,0.06) !important;
-  min-height: 52px;
-}
-#nc-root [class*="AppHeader"] [class*="CustomIconWrapper"] {
-  display: flex; align-items: center; gap: 10px;
-  padding: 4px 10px; border: 0; background: transparent;
-  box-shadow: none; width: auto; height: 46px;
-}
-#nc-root [class*="AppHeader"] [class*="CustomIconWrapper"] img {
-  width: 32px; height: 32px; object-fit: contain;
-}
-#nc-root [class*="AppHeader"] [class*="CustomIconWrapper"]::after {
-  content: "Nonna Emma";
-  font-family: var(--font-brand);
-  font-size: 1.5rem;
-  color: var(--accent);
-  white-space: nowrap;
-}
-
-/* ---- SIDEBAR ---- */
-#nc-root [class*="Sidebar"] {
-  background: #FDFAF6 !important;
-  border-right: 1px solid var(--border) !important;
-}
-#nc-root [class*="Sidebar"] a {
-  font-weight: 600; font-size: 0.88rem; color: var(--text);
-  border-radius: var(--r); margin: 3px 8px; padding: 8px 14px;
-  display: block; transition: background 130ms, color 130ms;
-  text-decoration: none;
-}
-#nc-root [class*="Sidebar"] a:hover {
-  background: var(--accent-lt); color: var(--accent);
-}
-
-/* ---- PANNELLO EDITING — spazio adeguato ---- */
 #nc-root [class*="ControlPane"],
 #nc-root [class*="EditorControlPane"] {
-  max-width: 1300px !important;
-  width: 97% !important;
-  margin: 0 auto !important;
-  padding: 20px 24px 50px !important;
+    max-width: 1400px !important;
+    width: 96% !important;
+    margin: 0 auto !important;
+    padding: 24px 20px 80px !important;
+    box-sizing: border-box !important;
 }
-#nc-root [class*="CollectionPage"] { max-width: 100% !important; }
 
-/* ---- INPUT / TEXTAREA ---- */
+#nc-root [class*="CollectionPage"] {
+    max-width: 100% !important;
+}
+
+/* ==========================================================================
+   2. HEADER & SIDEBAR PULITI ED ELEGANTI
+   ========================================================================== */
+
+#nc-root [class*="AppHeader"] {
+    min-height: 56px;
+    border-bottom: 1.5px solid var(--we-border);
+    background: #FFFFFF !important;
+    box-shadow: 0 2px 10px rgba(45, 37, 34, 0.05);
+}
+
+#nc-root [class*="AppHeader"] [class*="CustomIconWrapper"] {
+    display: flex;
+    width: auto;
+    height: 44px;
+    align-items: center;
+    gap: 12px;
+    padding: 2px 10px;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+#nc-root [class*="AppHeader"] [class*="CustomIconWrapper"] img {
+    width: 34px;
+    height: 34px;
+    object-fit: contain;
+}
+
+#nc-root [class*="AppHeader"] [class*="CustomIconWrapper"]::after {
+    content: "Nonna Emma";
+    color: var(--we-accent);
+    font-family: "Satisfy", cursive;
+    font-size: 1.55rem;
+    white-space: nowrap;
+}
+
+#nc-root [class*="Sidebar"] {
+    background: #F4EFEB !important;
+    border-right: 1.5px solid var(--we-border) !important;
+}
+
+#nc-root [class*="Sidebar"] a {
+    font-weight: 600;
+    color: var(--we-text-secondary);
+    border-radius: var(--we-radius);
+    margin: 4px 8px;
+    padding: 10px 14px;
+    font-size: 0.94rem;
+    transition: all 140ms ease;
+    border-left: 3px solid transparent;
+}
+
+#nc-root [class*="Sidebar"] a:hover,
+#nc-root [class*="Sidebar"] a[class*="active"] {
+    background: #FFFFFF;
+    color: var(--we-accent);
+    border-left-color: var(--we-accent);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+/* ==========================================================================
+   3. CAMPI INPUT, TEXTAREA, SELECT
+   ========================================================================== */
+
+#nc-root label,
+#nc-root [class*="FieldLabel"] {
+    font-weight: 700 !important;
+    color: var(--we-text-secondary) !important;
+    font-size: 0.82rem !important;
+    margin-bottom: 5px !important;
+    display: block;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+#nc-root [class*="FieldHint"] {
+    color: var(--we-text-muted) !important;
+    font-size: 0.78rem !important;
+    line-height: 1.35 !important;
+    margin-top: 4px !important;
+    font-weight: 500;
+}
+
 #nc-root input:not([type="checkbox"]):not([type="radio"]),
 #nc-root textarea,
 #nc-root select {
-  border: 1.5px solid var(--border) !important;
-  border-radius: var(--r) !important;
-  padding: 7px 11px !important;
-  font-size: 0.88rem !important;
-  font-family: var(--font) !important;
-  background: var(--surface) !important;
-  color: var(--text-h) !important;
-  transition: border-color 150ms, box-shadow 150ms !important;
+    border: 1.5px solid var(--we-border) !important;
+    border-radius: var(--we-radius) !important;
+    padding: 8px 12px !important;
+    font-size: 0.92rem !important;
+    background: #FFFFFF !important;
+    color: var(--we-text-primary) !important;
+    font-family: inherit;
+    box-sizing: border-box;
+    transition: border-color 160ms ease, box-shadow 160ms ease;
+    width: 100% !important;
 }
+
 #nc-root input:focus,
 #nc-root textarea:focus,
 #nc-root select:focus {
-  border-color: var(--accent) !important;
-  outline: none !important;
-  box-shadow: 0 0 0 3px rgba(163,78,54,0.14) !important;
-}
-#nc-root textarea { min-height: 72px !important; resize: vertical !important; }
-
-/* ---- LABEL ---- */
-#nc-root label,
-#nc-root [class*="FieldLabel"] {
-  font-weight: 700 !important;
-  font-size: 0.78rem !important;
-  letter-spacing: .06em !important;
-  text-transform: uppercase !important;
-  color: var(--text-h) !important;
-  margin-bottom: 5px !important;
-  display: block !important;
-}
-#nc-root [class*="FieldHint"] {
-  font-size: 0.72rem !important;
-  color: var(--muted) !important;
-  margin-top: 3px !important;
-  font-weight: 500 !important;
+    border-color: var(--we-accent) !important;
+    outline: none !important;
+    box-shadow: 0 0 0 3px rgba(163, 78, 54, 0.16) !important;
 }
 
-/* ---- TOOLBAR ---- */
-#nc-root [class*="ToolbarContainer"],
-#nc-root [class*="EditorToolbar"] {
-  background: var(--surface) !important;
-  border-bottom: 1px solid var(--border) !important;
-  box-shadow: 0 1px 4px rgba(0,0,0,0.05) !important;
-  padding: 8px 20px !important;
+#nc-root textarea {
+    min-height: 70px !important;
+    resize: vertical;
 }
 
-/* ---- LOGIN ---- */
-#nc-root [class*="AuthenticationPage"] {
-  min-height: 100vh; display: flex; align-items: center;
-  justify-content: center; flex-direction: column;
-  gap: 24px; padding: 40px 20px; background: var(--bg);
-}
-#nc-root [class*="AuthenticationPage"] button {
-  background: var(--accent) !important; color: #fff !important;
-  border: none !important; border-radius: var(--r-lg) !important;
-  padding: 12px 28px !important; font-size: 1rem !important;
-  font-weight: 700 !important; font-family: var(--font) !important;
-  cursor: pointer !important; transition: background 150ms, transform 150ms;
-}
-#nc-root [class*="AuthenticationPage"] button:hover {
-  background: var(--accent-h) !important; transform: translateY(-2px);
+/* ==========================================================================
+   4. GESTIONE CONTROLLI A LISTA E PULSANTI GENERALI
+   ========================================================================== */
+
+/* Nascondiamo l'icona drag & drop disordinata */
+#nc-root [class*="DragIconContainer"] {
+    display: none !important;
 }
 
-/* ---- SCROLLBAR ---- */
-::-webkit-scrollbar { width: 5px; height: 5px; }
-::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: var(--border); border-radius: 99px; }
-::-webkit-scrollbar-thumb:hover { background: var(--muted); }
+/* Barra superiore degli elementi richiudibili (TopBar) */
+#nc-root [class*="TopBar"],
+#nc-root [class*="StyledListItemTopBar"] {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    cursor: pointer !important;
+    user-select: none !important;
+    box-sizing: border-box !important;
+    transition: background 150ms ease, box-shadow 150ms ease !important;
+}
+
+/* Pulsanti TopBar (espandi/chiudi ed elimina) */
+#nc-root [class*="TopBarButton"] {
+    width: 30px !important;
+    height: 30px !important;
+    min-width: 30px !important;
+    border-radius: 6px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    cursor: pointer !important;
+    transition: all 140ms ease !important;
+    margin: 0 4px !important;
+    box-sizing: border-box !important;
+}
+
+/* Pulsante Espandi / Chiudi (Freccina) */
+#nc-root [class*="TopBar"] > [class*="TopBarButton"]:first-child,
+#nc-root [class*="StyledListItemTopBar"] > [class*="TopBarButton"]:first-child {
+    background: #FFFFFF !important;
+    border: 1.5px solid var(--we-border) !important;
+    color: var(--we-text-primary) !important;
+}
+
+#nc-root [class*="TopBar"]:hover > [class*="TopBarButton"]:first-child,
+#nc-root [class*="StyledListItemTopBar"]:hover > [class*="TopBarButton"]:first-child {
+    border-color: var(--we-accent) !important;
+    color: var(--we-accent) !important;
+}
+
+#nc-root [class*="TopBar"] > [class*="TopBarButton"]:first-child svg,
+#nc-root [class*="StyledListItemTopBar"] > [class*="TopBarButton"]:first-child svg {
+    width: 14px !important;
+    height: 14px !important;
+    fill: currentColor !important;
+}
+
+/* Pulsante Elimina (X Rossa) */
+#nc-root [class*="TopBar"] > [class*="TopBarButton"]:last-child,
+#nc-root [class*="StyledListItemTopBar"] > [class*="TopBarButton"]:last-child {
+    background: var(--we-danger-light) !important;
+    border: 1.5px solid #F5B7B1 !important;
+    color: var(--we-danger) !important;
+}
+
+#nc-root [class*="TopBar"] > [class*="TopBarButton"]:last-child:hover,
+#nc-root [class*="StyledListItemTopBar"] > [class*="TopBarButton"]:last-child:hover {
+    background: var(--we-danger) !important;
+    border-color: var(--we-danger) !important;
+    color: #FFFFFF !important;
+}
+
+#nc-root [class*="TopBar"] > [class*="TopBarButton"]:last-child svg,
+#nc-root [class*="StyledListItemTopBar"] > [class*="TopBarButton"]:last-child svg {
+    width: 12px !important;
+    height: 12px !important;
+    fill: currentColor !important;
+}
+
+/* ==========================================================================
+   5. LIVELLO 1: CATEGORIE (COLORI DIVERSI PER CIASCUNA CATEGORIA)
+   ========================================================================== */
+
+/* Stile base di ciascuna card categoria */
+#nc-root [class*="ListControl"]:first-of-type > div > [class*="ListItem"],
+#nc-root [class*="ListControl"]:first-of-type > div > [class*="StyledListItem"] {
+    border-radius: var(--we-radius-card) !important;
+    margin-bottom: 22px !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05) !important;
+    transition: transform 160ms ease, box-shadow 160ms ease !important;
+}
+
+#nc-root [class*="ListControl"]:first-of-type > div > [class*="ListItem"]:hover,
+#nc-root [class*="ListControl"]:first-of-type > div > [class*="StyledListItem"]:hover {
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08) !important;
+}
+
+/* TopBar barra categoria */
+#nc-root [class*="ListControl"]:first-of-type > div > [class*="ListItem"] > [class*="TopBar"],
+#nc-root [class*="ListControl"]:first-of-type > div > [class*="StyledListItem"] > [class*="StyledListItemTopBar"] {
+    min-height: 48px !important;
+    padding: 6px 16px !important;
+    font-size: 1.05rem !important;
+    font-weight: 700 !important;
+}
+
+/* Testo dell'etichetta chiusa categoria */
+#nc-root [class*="ListControl"]:first-of-type > div > [class*="ListItem"] [class*="NestedObjectLabel"],
+#nc-root [class*="ListControl"]:first-of-type > div > [class*="StyledListItem"] [class*="NestedObjectLabel"] {
+    padding: 12px 18px !important;
+    font-weight: 700 !important;
+    font-size: 1.02rem !important;
+}
+
+/* --- COLORI SPECIFICI PER LE 6 CATEGORIE --- */
+
+/* Categoria 1: Terracotta Caldo (Lavori a Maglia) */
+#nc-root [class*="ListControl"]:first-of-type > div > [class*="ListItem"]:nth-child(1),
+#nc-root [class*="ListControl"]:first-of-type > div > [class*="StyledListItem"]:nth-child(1) {
+    background: #FFFBF9 !important;
+    border: 2px solid #D4895E !important;
+}
+#nc-root [class*="ListControl"]:first-of-type > div > [class*="ListItem"]:nth-child(1) > [class*="TopBar"],
+#nc-root [class*="ListControl"]:first-of-type > div > [class*="StyledListItem"]:nth-child(1) > [class*="StyledListItemTopBar"] {
+    background: #F8ECE4 !important;
+    border-bottom: 2px solid #E4AC8C !important;
+    color: #8C3E18 !important;
+}
+#nc-root [class*="ListControl"]:first-of-type > div > [class*="ListItem"]:nth-child(1) [class*="NestedObjectLabel"],
+#nc-root [class*="ListControl"]:first-of-type > div > [class*="StyledListItem"]:nth-child(1) [class*="NestedObjectLabel"] {
+    color: #8C3E18 !important;
+    background: #FDF3ED !important;
+}
+
+/* Categoria 2: Verde Salvia (Ricami Decorativi) */
+#nc-root [class*="ListControl"]:first-of-type > div > [class*="ListItem"]:nth-child(2),
+#nc-root [class*="ListControl"]:first-of-type > div > [class*="StyledListItem"]:nth-child(2) {
+    background: #F9FCF9 !important;
+    border: 2px solid #6EAA75 !important;
+}
+#nc-root [class*="ListControl"]:first-of-type > div > [class*="ListItem"]:nth-child(2) > [class*="TopBar"],
+#nc-root [class*="ListControl"]:first-of-type > div > [class*="StyledListItem"]:nth-child(2) > [class*="StyledListItemTopBar"] {
+    background: #EAF3EC !important;
+    border-bottom: 2px solid #99C79E !important;
+    color: #215928 !important;
+}
+#nc-root [class*="ListControl"]:first-of-type > div > [class*="ListItem"]:nth-child(2) [class*="NestedObjectLabel"],
+#nc-root [class*="ListControl"]:first-of-type > div > [class*="StyledListItem"]:nth-child(2) [class*="NestedObjectLabel"] {
+    color: #215928 !important;
+    background: #F2F8F3 !important;
+}
+
+/* Categoria 3: Blu Fiordaliso (Taglio e Cucito) */
+#nc-root [class*="ListControl"]:first-of-type > div > [class*="ListItem"]:nth-child(3),
+#nc-root [class*="ListControl"]:first-of-type > div > [class*="StyledListItem"]:nth-child(3) {
+    background: #F9FAFD !important;
+    border: 2px solid #6290C8 !important;
+}
+#nc-root [class*="ListControl"]:first-of-type > div > [class*="ListItem"]:nth-child(3) > [class*="TopBar"],
+#nc-root [class*="ListControl"]:first-of-type > div > [class*="StyledListItem"]:nth-child(3) > [class*="StyledListItemTopBar"] {
+    background: #E8F0F9 !important;
+    border-bottom: 2px solid #95B7DD !important;
+    color: #19487D !important;
+}
+#nc-root [class*="ListControl"]:first-of-type > div > [class*="ListItem"]:nth-child(3) [class*="NestedObjectLabel"],
+#nc-root [class*="ListControl"]:first-of-type > div > [class*="StyledListItem"]:nth-child(3) [class*="NestedObjectLabel"] {
+    color: #19487D !important;
+    background: #EFF5FB !important;
+}
+
+/* Categoria 4: Lavanda / Viola (Punto Croce) */
+#nc-root [class*="ListControl"]:first-of-type > div > [class*="ListItem"]:nth-child(4),
+#nc-root [class*="ListControl"]:first-of-type > div > [class*="StyledListItem"]:nth-child(4) {
+    background: #FAF8FD !important;
+    border: 2px solid #9A7AC2 !important;
+}
+#nc-root [class*="ListControl"]:first-of-type > div > [class*="ListItem"]:nth-child(4) > [class*="TopBar"],
+#nc-root [class*="ListControl"]:first-of-type > div > [class*="StyledListItem"]:nth-child(4) > [class*="StyledListItemTopBar"] {
+    background: #F2EDF8 !important;
+    border-bottom: 2px solid #BEA7DC !important;
+    color: #4C2B76 !important;
+}
+#nc-root [class*="ListControl"]:first-of-type > div > [class*="ListItem"]:nth-child(4) [class*="NestedObjectLabel"],
+#nc-root [class*="ListControl"]:first-of-type > div > [class*="StyledListItem"]:nth-child(4) [class*="NestedObjectLabel"] {
+    color: #4C2B76 !important;
+    background: #F6F2FB !important;
+}
+
+/* Categoria 5: Ocra Dorata / Ambra (Creazioni in Feltro) */
+#nc-root [class*="ListControl"]:first-of-type > div > [class*="ListItem"]:nth-child(5),
+#nc-root [class*="ListControl"]:first-of-type > div > [class*="StyledListItem"]:nth-child(5) {
+    background: #FDFCF7 !important;
+    border: 2px solid #C8A33E !important;
+}
+#nc-root [class*="ListControl"]:first-of-type > div > [class*="ListItem"]:nth-child(5) > [class*="TopBar"],
+#nc-root [class*="ListControl"]:first-of-type > div > [class*="StyledListItem"]:nth-child(5) > [class*="StyledListItemTopBar"] {
+    background: #F8F3E4 !important;
+    border-bottom: 2px solid #DEC57E !important;
+    color: #6C5209 !important;
+}
+#nc-root [class*="ListControl"]:first-of-type > div > [class*="ListItem"]:nth-child(5) [class*="NestedObjectLabel"],
+#nc-root [class*="ListControl"]:first-of-type > div > [class*="StyledListItem"]:nth-child(5) [class*="NestedObjectLabel"] {
+    color: #6C5209 !important;
+    background: #FAF6EB !important;
+}
+
+/* Categoria 6: Rosa Corallo / Ciliegio (Gioielli) */
+#nc-root [class*="ListControl"]:first-of-type > div > [class*="ListItem"]:nth-child(6),
+#nc-root [class*="ListControl"]:first-of-type > div > [class*="StyledListItem"]:nth-child(6) {
+    background: #FCF8F9 !important;
+    border: 2px solid #C86985 !important;
+}
+#nc-root [class*="ListControl"]:first-of-type > div > [class*="ListItem"]:nth-child(6) > [class*="TopBar"],
+#nc-root [class*="ListControl"]:first-of-type > div > [class*="StyledListItem"]:nth-child(6) > [class*="StyledListItemTopBar"] {
+    background: #F9EBEF !important;
+    border-bottom: 2px solid #DE9BB0 !important;
+    color: #7A243F !important;
+}
+#nc-root [class*="ListControl"]:first-of-type > div > [class*="ListItem"]:nth-child(6) [class*="NestedObjectLabel"],
+#nc-root [class*="ListControl"]:first-of-type > div > [class*="StyledListItem"]:nth-child(6) [class*="NestedObjectLabel"] {
+    color: #7A243F !important;
+    background: #FAF1F4 !important;
+}
+
+/* ==========================================================================
+   6. LIVELLO 2: SINGOLI PROGETTI (DIVERSIFICATI PER COLORE E PIÙ COMPATTI)
+   ========================================================================== */
+
+#nc-root [class*="ListItem"] [class*="ListItem"],
+#nc-root [class*="StyledListItem"] [class*="StyledListItem"] {
+    border-radius: var(--we-radius) !important;
+    margin: 10px 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04) !important;
+}
+
+/* TopBar del progetto */
+#nc-root [class*="ListItem"] [class*="ListItem"] > [class*="TopBar"],
+#nc-root [class*="StyledListItem"] [class*="StyledListItem"] > [class*="StyledListItemTopBar"] {
+    min-height: 40px !important;
+    padding: 4px 12px !important;
+    font-size: 0.94rem !important;
+    font-weight: 700 !important;
+}
+
+/* Etichetta riassunto progetto quando chiuso */
+#nc-root [class*="ListItem"] [class*="ListItem"] [class*="NestedObjectLabel"],
+#nc-root [class*="StyledListItem"] [class*="StyledListItem"] [class*="NestedObjectLabel"] {
+    padding: 8px 14px !important;
+    font-weight: 600 !important;
+    font-size: 0.92rem !important;
+}
+
+/* Differenziazione dei singoli progetti interni con colori alternati */
+#nc-root [class*="ListItem"] [class*="ListItem"]:nth-child(odd),
+#nc-root [class*="StyledListItem"] [class*="StyledListItem"]:nth-child(odd) {
+    background: #FCFDFB !important;
+    border: 1.5px solid #A4C6A4 !important;
+}
+#nc-root [class*="ListItem"] [class*="ListItem"]:nth-child(odd) > [class*="TopBar"],
+#nc-root [class*="StyledListItem"] [class*="StyledListItem"]:nth-child(odd) > [class*="StyledListItemTopBar"] {
+    background: #EDF5ED !important;
+    border-bottom: 1px solid #BEDABE !important;
+    color: #2D582D !important;
+}
+#nc-root [class*="ListItem"] [class*="ListItem"]:nth-child(odd) [class*="NestedObjectLabel"],
+#nc-root [class*="StyledListItem"] [class*="StyledListItem"]:nth-child(odd) [class*="NestedObjectLabel"] {
+    background: #F4F8F4 !important;
+    color: #2D582D !important;
+}
+
+#nc-root [class*="ListItem"] [class*="ListItem"]:nth-child(even),
+#nc-root [class*="StyledListItem"] [class*="StyledListItem"]:nth-child(even) {
+    background: #FBFBFE !important;
+    border: 1.5px solid #A8BEE4 !important;
+}
+#nc-root [class*="ListItem"] [class*="ListItem"]:nth-child(even) > [class*="TopBar"],
+#nc-root [class*="StyledListItem"] [class*="StyledListItem"]:nth-child(even) > [class*="StyledListItemTopBar"] {
+    background: #EEF3FA !important;
+    border-bottom: 1px solid #BFD2EE !important;
+    color: #234875 !important;
+}
+#nc-root [class*="ListItem"] [class*="ListItem"]:nth-child(even) [class*="NestedObjectLabel"],
+#nc-root [class*="StyledListItem"] [class*="StyledListItem"]:nth-child(even) [class*="NestedObjectLabel"] {
+    background: #F4F7FB !important;
+    color: #234875 !important;
+}
+
+/* ==========================================================================
+   7. LIVELLO 3: FOTO E TAG DEL PROGETTO (COMPATTI, NESSUNO SPAZIO SPRECATO)
+   ========================================================================== */
+
+/* Card della singola foto */
+#nc-root [class*="ListItem"] [class*="ListItem"] [class*="ListItem"],
+#nc-root [class*="StyledListItem"] [class*="StyledListItem"] [class*="StyledListItem"] {
+    background: #FFFFFF !important;
+    border: 1px solid var(--we-border) !important;
+    border-radius: var(--we-radius) !important;
+    margin: 8px 0 !important;
+    padding: 0 !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03) !important;
+    overflow: hidden !important;
+}
+
+/* Barra superiore della foto (compatta) */
+#nc-root [class*="ListItem"] [class*="ListItem"] [class*="ListItem"] > [class*="TopBar"],
+#nc-root [class*="StyledListItem"] [class*="StyledListItem"] [class*="StyledListItem"] > [class*="StyledListItemTopBar"] {
+    background: #F5F1EB !important;
+    border-bottom: 1px solid var(--we-border) !important;
+    min-height: 32px !important;
+    padding: 3px 10px !important;
+    font-size: 0.82rem !important;
+    color: var(--we-text-secondary) !important;
+}
+
+/* Layout interno del form della foto: compatto con anteprima a sinistra e tag a destra */
+#nc-root [class*="ListItem"] [class*="ListItem"] [class*="ListItem"] > [class*="ObjectControl"],
+#nc-root [class*="StyledListItem"] [class*="StyledListItem"] [class*="StyledListItem"] > [class*="ObjectControl"] {
+    padding: 12px 14px !important;
+    display: grid !important;
+    grid-template-columns: 180px 1fr !important;
+    gap: 16px !important;
+    align-items: start !important;
+}
+
+/* Colonna foto (caricamento e anteprima) */
+#nc-root [class*="ListItem"] [class*="ListItem"] [class*="ListItem"] [class*="ImageControl"],
+#nc-root [class*="StyledListItem"] [class*="StyledListItem"] [class*="StyledListItem"] [class*="ImageControl"],
+#nc-root [class*="ListItem"] [class*="ListItem"] [class*="ListItem"] [class*="FileControl"],
+#nc-root [class*="StyledListItem"] [class*="StyledListItem"] [class*="StyledListItem"] [class*="FileControl"] {
+    grid-column: 1 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* Colonna tag della foto */
+#nc-root [class*="ListItem"] [class*="ListItem"] [class*="ListItem"] [class*="ListControl"],
+#nc-root [class*="StyledListItem"] [class*="StyledListItem"] [class*="StyledListItem"] [class*="ListControl"] {
+    grid-column: 2 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* LIVELLO 4: I singoli tag delle foto (compatti e puliti) */
+#nc-root [class*="ListItem"] [class*="ListItem"] [class*="ListItem"] [class*="ListItem"],
+#nc-root [class*="StyledListItem"] [class*="StyledListItem"] [class*="StyledListItem"] [class*="StyledListItem"] {
+    background: #F8FAFD !important;
+    border: 1px solid #CFDFED !important;
+    border-radius: 6px !important;
+    margin: 4px 0 !important;
+    padding: 0 !important;
+}
+
+#nc-root [class*="ListItem"] [class*="ListItem"] [class*="ListItem"] [class*="ListItem"] > [class*="TopBar"],
+#nc-root [class*="StyledListItem"] [class*="StyledListItem"] [class*="StyledListItem"] [class*="StyledListItem"] > [class*="StyledListItemTopBar"] {
+    background: #EDF3F9 !important;
+    border-bottom: 1px solid #CFDFED !important;
+    min-height: 26px !important;
+    padding: 2px 8px !important;
+    font-size: 0.76rem !important;
+}
+
+#nc-root [class*="ListItem"] [class*="ListItem"] [class*="ListItem"] [class*="ListItem"] input,
+#nc-root [class*="StyledListItem"] [class*="StyledListItem"] [class*="StyledListItem"] [class*="StyledListItem"] input {
+    padding: 5px 8px !important;
+    font-size: 0.85rem !important;
+}
+
+/* ==========================================================================
+   8. PULSANTI "AGGIUNGI" PIÙ MODERNI E COMPATTI
+   ========================================================================== */
+
+#nc-root button[class*="AddButton"],
+#nc-root [class*="ListControl"] > div > button,
+#nc-root [class*="ListControl"] > button {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    border: 1.5px solid var(--we-accent) !important;
+    background: var(--we-accent-light) !important;
+    color: var(--we-accent) !important;
+    border-radius: 20px !important;
+    padding: 6px 14px !important;
+    font-size: 0.82rem !important;
+    font-weight: 700 !important;
+    font-family: inherit !important;
+    cursor: pointer !important;
+    margin: 6px 0 !important;
+    transition: all 140ms ease !important;
+}
+
+#nc-root button[class*="AddButton"]:hover,
+#nc-root [class*="ListControl"] > div > button:hover,
+#nc-root [class*="ListControl"] > button:hover {
+    background: var(--we-accent) !important;
+    color: #FFFFFF !important;
+    transform: translateY(-1px);
+    box-shadow: 0 3px 8px rgba(163, 78, 54, 0.22) !important;
+}
+
+/* ==========================================================================
+   9. ANTEPRIMA IMMAGINI
+   ========================================================================== */
+
+#nc-root [class*="MediaLibrary"] img,
+#nc-root [class*="ImagePreview"] img,
+#nc-root [class*="AssetPreview"] img,
+#nc-root [class*="ImageControl"] img,
+#nc-root img[src^="blob:"],
+#nc-root img[src^="data:image/"],
+#nc-root img[src*="images/uploads/"] {
+    max-width: 150px !important;
+    max-height: 120px !important;
+    width: auto !important;
+    height: auto !important;
+    border-radius: var(--we-radius) !important;
+    border: 1px solid var(--we-border) !important;
+    padding: 3px !important;
+    background: #FFFFFF !important;
+    object-fit: cover !important;
+    display: block !important;
+    margin-bottom: 6px !important;
+}
+
+/* ==========================================================================
+   10. SCROLLBAR ELEGANTE E RESPONSIVE
+   ========================================================================== */
+
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+::-webkit-scrollbar-thumb {
+    background: var(--we-border);
+    border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--we-text-muted);
+}
+
+@media (max-width: 800px) {
+    #nc-root [class*="ListItem"] [class*="ListItem"] [class*="ListItem"] > [class*="ObjectControl"],
+    #nc-root [class*="StyledListItem"] [class*="StyledListItem"] [class*="StyledListItem"] > [class*="ObjectControl"] {
+        grid-template-columns: 1fr !important;
+    }
+}
